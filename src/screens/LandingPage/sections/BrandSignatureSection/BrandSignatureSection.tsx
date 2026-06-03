@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "../../../../components/ui/button";
 import { Separator } from "../../../../components/ui/separator";
 import { ArrowUpRight } from "lucide-react";
@@ -63,12 +64,21 @@ export const BrandSignatureSection = (): JSX.Element => {
               All right reserved
             </p>
           </div>
-          <Button
-            variant="ghost"
-            className="h-auto p-0 [font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:bg-transparent hover:text-text-sec"
-          >
-            Privacy Policy
-          </Button>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              to="/privacy"
+              className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec"
+            >
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#5b5b5b] opacity-40" />
+            <Link
+              to="/terms"
+              className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec"
+            >
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

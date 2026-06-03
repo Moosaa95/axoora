@@ -57,7 +57,7 @@ import { OnboardingStepsSection } from "./sections/OnboardingStepsSection";
 export const LandingPage = (): JSX.Element => {
   return (
     <main className="w-full bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col overflow-hidden bg-white">
+      <div className="flex w-full flex-col overflow-hidden bg-white">
         <section aria-label="Hero financial assistant section">
           <HeroFinancialAssistantSection />
         </section>

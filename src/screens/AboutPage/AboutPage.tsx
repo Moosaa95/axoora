@@ -121,6 +121,13 @@ export const AboutPage = (): JSX.Element => {
                       >
                         {item}
                       </Link>
+                    ) : item === "Contact Us" ? (
+                      <Link
+                        to="/contact"
+                        className="text-[13.5px] font-normal tracking-[0.1px] text-gray-300 transition-colors hover:text-white font-sans"
+                      >
+                        {item}
+                      </Link>
                     ) : (
                       <Link
                         to={item === "How It Works" ? "/#how-it-works" : `/#${item.toLowerCase().replace(/\s+/g, "-")}`}
@@ -173,6 +180,14 @@ export const AboutPage = (): JSX.Element => {
                       >
                         {item}
                       </Link>
+                    ) : item === "Contact Us" ? (
+                      <Link
+                        to="/contact"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="text-gray-800 font-sans text-[17px] font-normal"
+                      >
+                        {item}
+                      </Link>
                     ) : (
                       <Link
                         to={`/#${item.toLowerCase().replace(/\s+/g, "-")}`}
@@ -211,9 +226,9 @@ export const AboutPage = (): JSX.Element => {
           {/* Hero Image Card */}
           <div className="w-full max-w-[960px] rounded-[28px] overflow-hidden shadow-2xl">
             <img
-              src="/aboutimage.svg"
+              src="/aboutimage.png"
               alt="About AXOORA AI"
-              className="w-full h-auto object-cover"
+              className="w-full h-[200px] sm:h-[280px] md:h-[340px] lg:h-[380px] w-full object-cover object-center"
             />
           </div>
         </div>
@@ -293,7 +308,7 @@ export const AboutPage = (): JSX.Element => {
             <div className="absolute h-[340px] w-[340px] sm:h-[400px] sm:w-[400px] rounded-full bg-[#0d95fe] opacity-10 blur-[80px]" />
             <div className="relative h-[300px] w-[300px] sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px] rounded-full overflow-hidden border-[6px] border-white shadow-2xl">
               <img
-                src="/aboutimage.svg"
+                src="/aboutimage.png"
                 alt="Our Culture"
                 className="w-full h-full object-cover"
               />
@@ -393,12 +408,24 @@ export const AboutPage = (): JSX.Element => {
           <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex flex-wrap items-center gap-4">
               <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">AXXORA AI 2026</p>
-              <span aria-hidden="true" className="h-4 w-4 rounded-lg bg-text-sec bg-[#5b5b5b]" />
+              <span aria-hidden="true" className="h-4 w-4 rounded-lg bg-[#5b5b5b]" />
               <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">All right reserved</p>
             </div>
-            <Button variant="ghost" className="h-auto p-0 [font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:bg-transparent hover:text-text-sec">
-              Privacy Policy
-            </Button>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link
+                to="/privacy"
+                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec"
+              >
+                Privacy Policy
+              </Link>
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#5b5b5b] opacity-40" />
+              <Link
+                to="/terms"
+                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec"
+              >
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

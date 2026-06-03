@@ -38,47 +38,47 @@ const steps = [
 
 export const MoneyEmpowermentSection = (): JSX.Element => {
   return (
-    <section className="relative w-full bg-[#fcfcfc] py-16 md:py-20 lg:py-[92px] overflow-hidden">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col px-6 sm:px-8 md:px-10 lg:px-[119px]">
-        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[minmax(0,487px)_minmax(320px,1fr)] lg:gap-8">
-          <div className="flex flex-col items-start gap-4 relative z-20">
-            <div className="inline-flex items-center gap-2.5 rounded-[50px] bg-[#c8e8f7] px-[31px] py-3.5">
-              <span className="mt-[-1.00px] w-fit whitespace-nowrap text-center [font-family:'Manrope',Helvetica] text-sm font-bold leading-[14.4px] tracking-[-0.42px] text-black">
+    <section className="relative w-full overflow-hidden bg-[#fcfcfc] py-14 sm:py-16 lg:py-[74px]">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-col px-5 sm:px-6 lg:px-8">
+        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-4">
+          <div className="relative z-20 flex flex-col items-start gap-4 pt-2 lg:max-w-[420px]">
+            <div className="inline-flex items-center rounded-full bg-[#c8e8f7] px-4 py-2">
+              <span className="whitespace-nowrap text-center [font-family:'Manrope',Helvetica] text-[11px] font-bold uppercase leading-none tracking-[0.14em] text-black">
                 HOW IT WORKS
               </span>
             </div>
             <header className="flex flex-col gap-4">
-              <h2 className="max-w-[378px] [font-family:'Manrope',Helvetica] text-[32px] font-bold leading-[40px] tracking-[-1.20px] text-[#0f0f0f] sm:text-[36px] sm:leading-[44px] lg:text-[40px] lg:leading-[50px]">
+              <h2 className="max-w-[390px] [font-family:'Manrope',Helvetica] text-[26px] font-bold leading-[1.12] tracking-[-0.04em] text-[#0f0f0f] sm:text-[30px] md:text-[34px] lg:text-[36px] lg:leading-[1.12]">
                 Get started in just <br />3 simple steps.
               </h2>
-              <p className="max-w-[487px] [font-family:'Manrope',Helvetica] text-xl font-medium leading-8 tracking-[0] text-[#5b5b5b] sm:text-[22px] sm:leading-8 lg:text-2xl lg:leading-9">
+              <p className="max-w-[360px] [font-family:'Manrope',Helvetica] text-[14px] font-medium leading-[1.65] tracking-[0] text-[#5b5b5b] sm:text-[15px] lg:text-[16px]">
                 No queues, no paperwork. Axoora gets you up and running in under
                 60 seconds.
               </p>
             </header>
             <Button
               type="button"
-              className="mt-2 inline-flex h-[44px] items-center justify-center gap-[7.94px] rounded-[100px] bg-[#0d95fe] px-6 py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0"
+              className="mt-2 inline-flex h-[34px] items-center justify-center gap-2 rounded-full bg-[#0d95fe] px-4.5 py-2 shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0"
             >
-              <span className="text-[15px] [font-family:'Manrope',Helvetica] font-bold leading-[22.5px] tracking-[0] text-[#f2fafe]">
+              <span className="text-[12px] [font-family:'Manrope',Helvetica] font-bold leading-none tracking-[0] text-[#f2fafe]">
                 Try it now
               </span>
-              <ArrowUpRight className="h-4.5 w-4.5 stroke-[2.8] text-white" />
+              <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.8] text-white" />
             </Button>
           </div>
-          <div className="flex justify-center lg:justify-end relative z-10">
-            <div className="relative w-full max-w-[460px] flex items-start justify-center">
+          <div className="relative z-10 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[420px] xl:max-w-[460px] flex items-start justify-center">
               {/* Screen behind the hand */}
               <button
                 type="button"
                 aria-label="Play demo video"
                 className="absolute z-0 pointer-events-auto transition-transform duration-300 hover:scale-[1.03] active:scale-95 overflow-hidden"
                 style={{
-                  top: "2.5%",
-                  left: "15%",
-                  width: "39.2%",
-                  height: "58.4%",
-                  borderRadius: "22px"
+                  top: "1.6%",
+                  left: "14.8%",
+                  width: "38.6%",
+                  height: "56.8%",
+                  borderRadius: "22px",
                 }}
               >
                 <img
@@ -92,30 +92,28 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
               <img
                 src="/get-hand.svg"
                 alt="Hand holding iPhone"
-                className="relative z-10 w-full h-auto object-contain object-top pointer-events-none"
+                className="relative z-10 w-full h-auto object-contain object-top pointer-events-none translate-x-1"
               />
             </div>
           </div>
         </div>
-        <div className="relative z-30 grid gap-[13px] md:grid-cols-2 xl:grid-cols-3 -mt-[40px]">
+        <div className="relative z-30 mt-[-32px] grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-[13px]">
           {steps.map((step) => (
             <Card
               key={step.number}
               className={`rounded-[26px] border-0 shadow-none ${step.backgroundClass}`}
             >
-              <CardContent className="flex min-h-[277px] items-center justify-center px-6 py-8 sm:px-8">
-                <div
-                  className={`flex w-full flex-col items-center gap-5 text-center ${step.contentWidthClass}`}
-                >
-                  <div className="flex h-[46px] w-[46px] items-center justify-center rounded-[40px] bg-white px-3 py-2.5">
-                    <span className="[font-family:'Manrope',Helvetica] text-xl font-bold leading-[30px] tracking-[0] text-[#0f0f0f]">
+              <CardContent className="flex min-h-[210px] items-center justify-center px-6 py-7 sm:px-7">
+                <div className={`flex w-full flex-col items-center gap-4 text-center ${step.contentWidthClass}`}>
+                  <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white shadow-sm">
+                    <span className="[font-family:'Manrope',Helvetica] text-[14px] font-bold leading-none tracking-[0] text-[#0f0f0f]">
                       {step.number}
                     </span>
                   </div>
-                  <h3 className="self-stretch [font-family:'Manrope',Helvetica] text-xl font-bold leading-[30px] tracking-[0] text-black">
+                  <h3 className="self-stretch [font-family:'Manrope',Helvetica] text-[15px] font-bold leading-[1.2] tracking-[0] text-black">
                     {step.title}
                   </h3>
-                  <p className="self-stretch [font-family:'Manrope',Helvetica] text-base leading-6 tracking-[0] text-[#5b5b5b]">
+                  <p className="self-stretch [font-family:'Manrope',Helvetica] text-[12px] leading-[1.55] tracking-[0] text-[#5b5b5b]">
                     {typeof step.description === "string" ? (
                       <span className="font-medium">{step.description}</span>
                     ) : (

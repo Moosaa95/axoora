@@ -52,6 +52,13 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
                     >
                       {item}
                     </Link>
+                  ) : item === "Contact Us" ? (
+                    <Link
+                      to="/contact"
+                      className="text-[13.5px] font-normal tracking-[0.1px] text-gray-300 transition-colors hover:text-white font-sans"
+                    >
+                      {item}
+                    </Link>
                   ) : (
                     <a
                       href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
@@ -158,6 +165,14 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
                   {item === "About" ? (
                     <Link
                       to="/about"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-gray-800 font-sans text-[17px] font-normal"
+                    >
+                      {item}
+                    </Link>
+                  ) : item === "Contact Us" ? (
+                    <Link
+                      to="/contact"
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="text-gray-800 font-sans text-[17px] font-normal"
                     >
