@@ -1,0 +1,76 @@
+import { Button } from "../../../../components/ui/button";
+import { Separator } from "../../../../components/ui/separator";
+import { ArrowUpRight } from "lucide-react";
+
+const socialLinks = [
+  {
+    label: "WhatsApp",
+  },
+  {
+    label: "Instagram",
+  },
+  {
+    label: "X (Twitter)",
+  },
+  {
+    label: "Facebook",
+  },
+];
+
+export const BrandSignatureSection = (): JSX.Element => {
+  return (
+    <footer className="relative w-full bg-white">
+      <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[163px] md:px-[120px]">
+        <nav aria-label="Social links" className="w-full">
+          <ul className="flex flex-wrap items-center justify-center gap-x-[57.45px] gap-y-6">
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <Button
+                  variant="ghost"
+                  className="h-auto p-0 text-text-sec hover:bg-transparent hover:text-text-primary"
+                >
+                  <span className="inline-flex items-center gap-[17.93px]">
+                    <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
+                      {link.label}
+                    </span>
+                    <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
+                  </span>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-[45px] flex w-full justify-center">
+          <img
+            className="h-[120px] w-auto object-contain md:h-[150px]"
+            alt="axoora logo"
+            src="/logo-black.svg"
+          />
+        </div>
+        <div className="mt-[129px] w-full">
+          <Separator className="h-0.5 w-full bg-grey-05" />
+        </div>
+        <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
+              AXXORA AI 2026
+            </p>
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 rounded-lg bg-text-sec"
+            />
+            <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
+              All right reserved
+            </p>
+          </div>
+          <Button
+            variant="ghost"
+            className="h-auto p-0 [font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:bg-transparent hover:text-text-sec"
+          >
+            Privacy Policy
+          </Button>
+        </div>
+      </div>
+    </footer>
+  );
+};
