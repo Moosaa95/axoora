@@ -10,6 +10,7 @@ export default defineConfig({
     allowedHosts: [
       "axoora-landing-web-hrbw2.ondigitalocean.app",
       "axoora.ai",
+      "www.axoora.ai"
     ],
   },
   css: {
