@@ -6,6 +6,12 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react()],
   base: "./",
+  preview: {
+    allowedHosts: [
+      "axoora-landing-web-hrbw2.ondigitalocean.app",
+      "axoora.ai",
+    ],
+  },
   css: {
     postcss: {
       plugins: [tailwind()],
