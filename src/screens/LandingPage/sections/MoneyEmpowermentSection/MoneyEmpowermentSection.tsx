@@ -40,34 +40,33 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
   return (
     <section className="relative w-full overflow-hidden bg-[#fcfcfc] py-14 sm:py-16 lg:py-[74px]">
       <div className="mx-auto flex w-full max-w-[1240px] flex-col px-5 sm:px-6 lg:px-8">
-        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-4">
-          <div className="relative z-20 flex flex-col items-start gap-4 pt-2 lg:max-w-[420px]">
+        <div className="relative z-10 grid items-center gap-6 pb-4 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-4 lg:pb-6">
+          <div className="relative z-20 flex flex-col items-start gap-2 pt-0 lg:max-w-[420px]">
             <div className="inline-flex items-center rounded-full bg-[#c8e8f7] px-4 py-2">
               <span className="whitespace-nowrap text-center [font-family:'Manrope',Helvetica] text-[11px] font-bold uppercase leading-none tracking-[0.14em] text-black">
                 HOW IT WORKS
               </span>
             </div>
-            <header className="flex flex-col gap-4">
+            <header className="flex flex-col gap-2">
               <h2 className="max-w-[390px] [font-family:'Manrope',Helvetica] text-[26px] font-bold leading-[1.12] tracking-[-0.04em] text-[#0f0f0f] sm:text-[30px] md:text-[34px] lg:text-[36px] lg:leading-[1.12]">
-                Get started in just <br />3 simple steps.
+                Download the App
               </h2>
               <p className="max-w-[360px] [font-family:'Manrope',Helvetica] text-[14px] font-medium leading-[1.65] tracking-[0] text-[#5b5b5b] sm:text-[15px] lg:text-[16px]">
-                No queues, no paperwork. Axoora gets you up and running in under
-                60 seconds.
+                Send money, pay bills and save. Manage your money with AXOORA AI.
               </p>
             </header>
             <Button
               type="button"
-              className="mt-2 inline-flex h-[34px] items-center justify-center gap-2 rounded-full bg-[#0d95fe] px-4.5 py-2 shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0"
+              className="mt-1 inline-flex h-[34px] items-center justify-center gap-1.5 rounded-full bg-[#0d95fe] px-4 py-2 shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0"
             >
               <span className="text-[12px] [font-family:'Manrope',Helvetica] font-bold leading-none tracking-[0] text-[#f2fafe]">
-                Try it now
+                Try now
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.8] text-white" />
+              <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.8] text-white" aria-hidden="true" />
             </Button>
           </div>
           <div className="relative z-10 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[420px] xl:max-w-[460px] flex items-start justify-center">
+            <div className="relative w-full max-w-[420px] flex items-start justify-center xl:max-w-[460px] -translate-y-2 sm:-translate-y-3 lg:-translate-y-4">
               {/* Screen behind the hand */}
               <button
                 type="button"
@@ -97,7 +96,7 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
             </div>
           </div>
         </div>
-        <div className="relative z-30 mt-[-32px] grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-[13px]">
+        <div className="relative z-30 mt-[-8px] grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-[13px]">
           {steps.map((step) => (
             <Card
               key={step.number}
