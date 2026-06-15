@@ -29,7 +29,6 @@ const steps = [
   },
 ];
 
-// How much the hand image bleeds below the top row into the cards
 const OVERLAP = 180;
 
 export const OnboardingStepsSection = (): JSX.Element => {
@@ -41,17 +40,16 @@ export const OnboardingStepsSection = (): JSX.Element => {
       <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-12">
 
         {/* ── TOP ROW ─────────────────────────────────────────────── */}
-        <div
-          className="relative z-10 grid grid-cols-1 lg:grid-cols-2 items-start gap-0 pt-16 sm:pt-20"
-          style={{ paddingBottom: OVERLAP }}
-        >
+          <div
+            className="relative z-10 grid grid-cols-1 lg:grid-cols-2 items-start gap-0 pt-16 sm:pt-20 pb-20 sm:pb-24 lg:pb-[180px]"
+          >
           {/* LEFT: Copy */}
           <div className="flex flex-col items-start text-left max-w-[430px] pt-4 relative z-20">
             <span className="bg-[#c8e8f7] text-[#006699] text-[11px] font-extrabold uppercase px-4 py-2 rounded-full tracking-widest mb-5 font-sans">
               HOW IT WORKS
             </span>
 
-            <h2 className="text-[34px] sm:text-[42px] font-bold tracking-tight text-[#0F0F0F] mb-4 leading-[1.18] font-sans">
+            <h2 className="text-[28px] sm:text-[34px] md:text-[42px] font-bold tracking-tight text-[#0F0F0F] mb-4 leading-[1.18] font-sans">
               Get started in just
               <br />
               <span>3 simple steps.</span>
@@ -134,8 +132,7 @@ export const OnboardingStepsSection = (): JSX.Element => {
 
         {/* ── CARDS ROW ──────────────────────────────────────────── */}
         <div
-          className="relative z-30 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-[13px]"
-          style={{ marginTop: -OVERLAP }}
+          className="relative z-30 -mt-20 sm:-mt-24 lg:-mt-[180px] grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-[13px]"
         >
           {steps.map((step) => (
             <div

@@ -17,7 +17,7 @@ const featureCards = [
     phoneFrameClass:
       "relative flex items-end justify-center lg:justify-end w-full lg:w-auto h-full",
     phoneImageClass:
-      "w-[280px] sm:w-[320px] lg:w-[349px] h-auto object-contain object-bottom",
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
   },
   {
     eyebrow: "BILL PAYMENTS",
@@ -34,7 +34,7 @@ const featureCards = [
     phoneFrameClass:
       "relative flex items-end justify-center w-full lg:w-auto h-full",
     phoneImageClass:
-      "w-[280px] sm:w-[320px] lg:w-[349px] h-auto object-contain object-bottom",
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
   },
   {
     eyebrow: "SAVINGS",
@@ -51,7 +51,7 @@ const featureCards = [
     phoneFrameClass:
       "relative flex items-end justify-center w-full lg:w-auto h-full",
     phoneImageClass:
-      "w-[280px] sm:w-[320px] lg:w-[349px] h-auto object-contain object-bottom",
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
   },
   {
     eyebrow: "INSIGHTS",
@@ -67,7 +67,7 @@ const featureCards = [
     phoneFrameClass:
       "relative flex items-end justify-center w-full lg:w-auto h-full",
     phoneImageClass:
-      "w-[280px] sm:w-[320px] lg:w-[349px] h-auto object-contain object-bottom",
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
   },
   {
     eyebrow: "AXOORA eSIM",
@@ -84,7 +84,7 @@ const featureCards = [
     phoneFrameClass:
       "relative flex items-end justify-center w-full lg:w-auto h-full",
     phoneImageClass:
-      "w-[280px] sm:w-[320px] lg:w-[349px] h-auto object-contain object-bottom",
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
     wideText: true,
   },
   {
@@ -102,7 +102,7 @@ const featureCards = [
     phoneFrameClass:
       "relative flex items-end justify-center w-full lg:w-auto h-full",
     phoneImageClass:
-      "w-[280px] sm:w-[320px] lg:w-[349px] h-auto object-contain object-bottom",
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
     eyebrowSemibold: true,
     titleManrope: true,
     bodyNormal: true,
@@ -142,7 +142,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
         </div>
         <div className="pointer-events-none absolute right-[8%] top-[-194px] h-[485px] w-[485px] rounded-full bg-[#0d95fe] opacity-30 blur-[125px]" />
       </header>
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 sm:px-6 md:gap-10 md:px-8 md:py-10 lg:gap-[100px] lg:px-[119px] lg:py-[100px]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-3 py-6 sm:px-6 sm:gap-8 md:gap-10 md:px-8 md:py-10 lg:gap-[100px] lg:px-[119px] lg:py-[100px]">
         {featureCards.map((card, index) => (
           <Card
             key={`${card.eyebrow}-${index}`}
@@ -150,9 +150,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
           >
             <CardContent className="p-0">
               <article
-                className={`relative overflow-hidden rounded-[20px] px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:min-h-[639px] lg:px-[81px] lg:py-[60px] ${
-                  card.reverse ? "" : ""
-                }`}
+                className={`relative overflow-hidden rounded-[20px] px-4 py-6 sm:px-8 md:px-10 md:py-10 lg:min-h-[639px] lg:px-[81px] lg:py-[60px]`}
               >
                 <img
                   className={`absolute top-0 hidden h-[110px] w-36 lg:block ${
@@ -191,7 +189,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
                             card.titleManrope
                               ? "[font-family:'Manrope',Helvetica] font-bold text-[#0f0f0f]"
                               : "[font-family:'Satoshi-Bold',Helvetica] font-bold text-text-primary"
-                          } text-[30px] leading-[38px] tracking-[-0.9px] sm:text-[36px] sm:leading-[44px] lg:text-[40px] lg:leading-[50px] lg:tracking-[-1.20px] ${
+                          } text-[24px] leading-[32px] tracking-[-0.9px] sm:text-[36px] sm:leading-[44px] lg:text-[40px] lg:leading-[50px] lg:tracking-[-1.20px] ${
                             card.wideText ? "max-w-[464px]" : ""
                           }`}
                         >

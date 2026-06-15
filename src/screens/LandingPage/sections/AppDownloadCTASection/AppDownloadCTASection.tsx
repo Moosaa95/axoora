@@ -29,7 +29,7 @@ export const AppDownloadCTASection = (): JSX.Element => {
           <div key={glow.key} className={glow.className} />
         ))}
         <img
-          className="absolute left-1/2 top-1/2 w-full max-w-[1247px] -translate-x-1/2 -translate-y-[28%] object-cover opacity-90"
+          className="absolute left-1/2 top-1/2 w-full max-w-[1247px] -translate-x-1/2 -translate-y-[28%] object-cover opacity-90 max-sm:hidden"
           alt="Background pattern"
           src={ctaContent.patternSrc}
         />
@@ -38,7 +38,7 @@ export const AppDownloadCTASection = (): JSX.Element => {
         <Card className="w-full border-0 bg-transparent shadow-none">
           <CardContent className="flex flex-col items-center gap-[59px] px-0 py-0 text-center">
             <header className="flex w-full flex-col items-center gap-4">
-              <h2 className="max-w-[574px] [font-family:'Satoshi-Bold',Helvetica] text-3xl font-bold tracking-[0] text-white sm:text-4xl lg:text-5xl lg:leading-[59.5px]">
+              <h2 className="max-w-[574px] [font-family:'Satoshi-Bold',Helvetica] text-2xl font-bold tracking-[0] text-white sm:text-3xl md:text-4xl lg:text-5xl lg:leading-[59.5px]">
                 {ctaContent.title}
               </h2>
               <p className="w-full max-w-72 [font-family:'Inter',Helvetica] text-base font-normal tracking-[0] text-[#ffffffcc]">

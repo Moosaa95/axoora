@@ -74,7 +74,7 @@ export const MoneyManagementCTASection = (): JSX.Element => {
           </span>
         </Button>
         <header className="mt-8 flex flex-col items-center text-center">
-          <h2 className="[font-family:'Satoshi-Bold',Helvetica] text-[32px] font-bold leading-[40px] tracking-[-1.2px] text-text-primary sm:text-[40px] sm:leading-[50px]">
+          <h2 className="[font-family:'Satoshi-Bold',Helvetica] text-[24px] font-bold leading-[32px] tracking-[-1.2px] text-text-primary sm:text-[32px] sm:leading-[40px] lg:text-[40px] lg:leading-[50px]">
             Frequently Asked Questions
           </h2>
           <p className="mt-4 flex flex-wrap items-center justify-center text-center [font-family:'Satoshi-Medium',Helvetica] text-base font-normal leading-6 tracking-[0] text-text-sec">
@@ -102,7 +102,7 @@ export const MoneyManagementCTASection = (): JSX.Element => {
               className="overflow-hidden rounded-[26px] border-0 bg-bg px-[22px] sm:px-[34px] [&[data-state=open]]:shadow-none"
             >
               <AccordionTrigger className="min-h-20 py-[25px] text-left hover:no-underline [&>svg]:h-[18px] [&>svg]:w-[18px] [&>svg]:shrink-0 [&>svg]:text-text-primary">
-                <span className="[font-family:'Satoshi-Medium',Helvetica] text-xl font-medium leading-[30px] tracking-[0] text-text-primary">
+                <span className="[font-family:'Satoshi-Medium',Helvetica] text-base sm:text-xl font-medium leading-[24px] sm:leading-[30px] tracking-[0] text-text-primary">
                   {item.question}
                 </span>
               </AccordionTrigger>

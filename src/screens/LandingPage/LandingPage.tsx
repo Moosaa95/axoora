@@ -70,17 +70,16 @@ export const LandingPage = (): JSX.Element => {
           <div className="mx-auto max-w-[1240px] px-4">
             <Card className="border-0 bg-transparent shadow-none">
               <CardContent className="p-0">
-                <ul className="grid grid-cols-2 md:flex md:flex-row md:flex-wrap items-center justify-center gap-x-4 md:gap-x-12 lg:gap-x-16 gap-y-4">
+                <ul className="grid grid-cols-2 md:flex md:flex-row md:flex-wrap items-center justify-center gap-x-3 md:gap-x-12 lg:gap-x-16 gap-y-3 md:gap-y-4">
                   {featureHighlights.map((item) => (
                     <li
                       key={item.title}
-                      className="flex items-center gap-3 transition-transform duration-300 hover:scale-[1.02]"
+                      className="flex items-center gap-2 md:gap-3 transition-transform duration-300 hover:scale-[1.02]"
                     >
-                      {/* Glassmorphic Rounded Square Icon Box */}
-                      <div className="flex items-center justify-center h-[44px] w-[44px] rounded-xl bg-white/15 border border-white/20 shadow-md backdrop-blur-md shrink-0">
+                      <div className="flex items-center justify-center h-[40px] w-[40px] md:h-[44px] md:w-[44px] rounded-xl bg-white/15 border border-white/20 shadow-md backdrop-blur-md shrink-0">
                         {item.icon}
                       </div>
-                      <span className="text-sm font-semibold tracking-wide text-white whitespace-nowrap font-sans">
+                      <span className="text-xs md:text-sm font-semibold tracking-wide text-white font-sans">
                         {item.title}
                       </span>
                     </li>

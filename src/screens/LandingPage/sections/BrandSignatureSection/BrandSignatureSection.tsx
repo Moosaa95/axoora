@@ -21,9 +21,9 @@ const socialLinks = [
 export const BrandSignatureSection = (): JSX.Element => {
   return (
     <footer className="relative w-full bg-white">
-      <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[163px] md:px-[120px]">
+      <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[80px] md:pt-[163px] md:px-[120px]">
         <nav aria-label="Social links" className="w-full">
-          <ul className="flex flex-wrap items-center justify-center gap-x-[57.45px] gap-y-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 md:gap-x-[57.45px] gap-y-4 md:gap-y-6">
             {socialLinks.map((link) => (
               <li key={link.label}>
                 <Button

@@ -92,13 +92,12 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
 
         {/* Hero Copy / Typography */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto px-4">
-          <h1 className="text-[44px] sm:text-[60px] md:text-[72px] font-bold tracking-tight text-[#0F0F0F] leading-[1.1] mb-6 font-sans">
-            Your AI Powered <br className="hidden sm:inline" />
+          <h1 className="text-[40px] sm:text-[60px] md:text-[72px] font-bold tracking-tight text-[#0F0F0F] leading-[1.1] mb-6 font-sans">
+            Your AI Powered{" "}
             <span className="relative inline-block mt-1 sm:mt-0">
               <span className="relative z-10">Financial</span>
-              {/* Hand-drawn effect wavy blue underline */}
               <svg 
-                className="absolute -bottom-2.5 left-0 w-full h-[12px] text-[#0D95FE] z-0" 
+                className="absolute -bottom-1.5 sm:-bottom-2.5 left-0 w-full h-[10px] sm:h-[12px] text-[#0D95FE] z-0" 
                 viewBox="0 0 200 12" 
                 fill="none" 
                 xmlns="http://www.w3.org/2000/svg" 
@@ -121,7 +120,7 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
         </div>
 
         {/* Visual Mockup Area with SVG overlays */}
-        <div className="relative mx-auto mt-6 w-full max-w-[886px] aspect-[886/489] select-none">
+        <div className="relative mx-auto mt-6 w-full max-w-[886px] aspect-[886/489] max-sm:aspect-[886/550] select-none">
           {/* Phone Mockup SVG */}
           <img
             src="/hero-phone-mockup.svg"

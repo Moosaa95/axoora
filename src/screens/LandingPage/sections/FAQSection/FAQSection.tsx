@@ -34,14 +34,14 @@ const payCircleMembers = [
 export const FAQSection = (): JSX.Element => {
   return (
     <section className="relative w-full bg-white py-[92px]">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 sm:px-6 lg:px-[120px]">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 sm:px-6 lg:px-[120px] overflow-hidden">
         <div className="inline-flex items-center justify-center rounded-[50px] bg-[#fafafc] px-[31px] py-3.5">
           <span className="[font-family:'Satoshi-Bold',Helvetica] text-center text-sm font-bold leading-[14.4px] tracking-[-0.42px] text-text-primary">
             Why Choose Us
           </span>
         </div>
         <header className="mt-[29px] flex max-w-[552px] flex-col items-center">
-          <h2 className="[font-family:'Satoshi-Bold',Helvetica] text-center text-[40px] font-bold leading-[50px] tracking-[-1.20px] text-text-primary sm:text-[40px]">
+          <h2 className="[font-family:'Satoshi-Bold',Helvetica] text-center text-[28px] font-bold leading-[36px] tracking-[-1.20px] text-text-primary sm:text-[36px] sm:leading-[44px] lg:text-[40px] lg:leading-[50px]">
             Built for trust. Shaped by clarity.
           </h2>
           <p className="mt-5 max-w-[484px] [font-family:'Satoshi-Regular',Helvetica] text-center text-base font-normal leading-6 tracking-[0] text-[#252525]">
@@ -62,7 +62,7 @@ export const FAQSection = (): JSX.Element => {
                 <div className="[font-family:'Manrope',Helvetica] text-center text-sm font-semibold leading-[14.4px] tracking-[0.14px] text-[#5b5b5b]">
                   Trusted & Rated
                 </div>
-                <h3 className="mt-[19px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[28px] font-bold leading-[30px] tracking-[-0.84px] text-[#0f0f0f]">
+                <h3 className="mt-[19px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[24px] font-bold leading-[28px] tracking-[-0.84px] text-[#0f0f0f] sm:text-[28px] sm:leading-[30px]">
                   Fully licensed. Fully accountable.
                 </h3>
                 <p className="mt-6 flex max-w-80 items-center justify-center [font-family:'Manrope',Helvetica] text-center text-sm font-normal leading-[21px] tracking-[0] text-[#5b5b5b]">
@@ -75,7 +75,7 @@ export const FAQSection = (): JSX.Element => {
             <Card className="relative overflow-hidden rounded-xl border-0 bg-[#f8f9fd] shadow-none h-auto min-h-[461px] lg:h-[461px]">
               <CardContent className="relative flex h-full flex-col items-center px-[26px] pb-[45px] pt-[86px]">
                 <div className="absolute -right-[164px] -top-[246px] h-[357px] w-[357px] rounded-full bg-[#0d95fe] opacity-30 blur-[92.01px]" />
-                <h3 className="max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[28px] font-bold leading-[30px] tracking-[-0.84px] text-[#0f0f0f]">
+                <h3 className="max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[24px] font-bold leading-[28px] tracking-[-0.84px] text-[#0f0f0f] sm:text-[28px] sm:leading-[30px]">
                   Your money is protected, always
                 </h3>
                 <p className="mt-[25px] flex max-w-80 items-center justify-center [font-family:'Manrope',Helvetica] text-center text-sm font-normal leading-[21px] tracking-[0] text-[#5b5b5b]">
@@ -108,7 +108,7 @@ export const FAQSection = (): JSX.Element => {
                 <div className="[font-family:'Manrope',Helvetica] text-center text-sm font-semibold leading-[14.4px] tracking-[0.14px] text-[#5b5b5b]">
                   Intelligent platform
                 </div>
-                <h3 className="mt-[41px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[28px] font-bold leading-[30px] tracking-[-0.84px] text-[#0f0f0f]">
+                <h3 className="mt-[41px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[24px] font-bold leading-[28px] tracking-[-0.84px] text-[#0f0f0f] sm:text-[28px] sm:leading-[30px]">
                   Your financial aura, always working
                 </h3>
                 <p className="mt-[17px] flex max-w-80 items-center justify-center [font-family:'Manrope',Helvetica] text-center text-sm font-normal leading-[21px] tracking-[0] text-[#0f0f0f]">
@@ -134,7 +134,7 @@ export const FAQSection = (): JSX.Element => {
                 <div className="[font-family:'Manrope',Helvetica] text-center text-sm font-semibold leading-[14.4px] tracking-[0.14px] text-[#5b5b5b]">
                   Transfers
                 </div>
-                <h3 className="mt-4 [font-family:'Manrope',Helvetica] text-center text-[28px] font-bold leading-[30px] tracking-[-0.84px] text-[#0f0f0f]">
+                <h3 className="mt-4 [font-family:'Manrope',Helvetica] text-center text-[24px] font-bold leading-[28px] tracking-[-0.84px] text-[#0f0f0f] sm:text-[28px] sm:leading-[30px]">
                   Instant transfers.
                   <br />
                   Zero hidden fees.
@@ -156,7 +156,7 @@ export const FAQSection = (): JSX.Element => {
                 <div className="[font-family:'Manrope',Helvetica] text-center text-sm font-semibold leading-[14.4px] tracking-[0.14px] text-[#5b5b5b]">
                   Trusted & Rated
                 </div>
-                <h3 className="mt-[25px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[28px] font-bold leading-[30px] tracking-[-0.84px] text-[#0f0f0f]">
+                <h3 className="mt-[25px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[24px] font-bold leading-[28px] tracking-[-0.84px] text-[#0f0f0f] sm:text-[28px] sm:leading-[30px]">
                   Global data in 100+ countries
                 </h3>
                 <p className="mt-6 flex max-w-80 items-center justify-center [font-family:'Manrope',Helvetica] text-center text-sm font-normal leading-[21px] tracking-[0] text-[#5b5b5b]">
@@ -171,7 +171,7 @@ export const FAQSection = (): JSX.Element => {
                 <div className="[font-family:'Manrope',Helvetica] text-center text-sm font-semibold leading-[14.4px] tracking-[0.14px] text-[#5b5b5b]">
                   Pay Circles
                 </div>
-                <h3 className="mt-[13px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[28px] font-bold leading-[30px] tracking-[-0.84px] text-[#0f0f0f]">
+                <h3 className="mt-[13px] max-w-[265px] [font-family:'Manrope',Helvetica] text-center text-[24px] font-bold leading-[28px] tracking-[-0.84px] text-[#0f0f0f] sm:text-[28px] sm:leading-[30px]">
                   Group savings, made transparent
                 </h3>
                 <p className="mt-3.5 flex max-w-[349px] items-center justify-center [font-family:'Manrope',Helvetica] text-center text-sm font-normal leading-[21px] tracking-[0] text-[#0f0f0f]">
