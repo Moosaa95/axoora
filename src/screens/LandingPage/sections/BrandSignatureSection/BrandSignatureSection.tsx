@@ -54,7 +54,7 @@ export const BrandSignatureSection = (): JSX.Element => {
         <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-4">
             <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
-              AXXORA AI 2026
+              AXOORA FINANCIAL TECHNOLOGIES LIMITED
             </p>
             <span
               aria-hidden="true"
