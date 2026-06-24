@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
 import { ArrowUpRight } from "lucide-react";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../../../../lib/links";
 const featureCards = [
   {
     eyebrow: "TRANSFER",
@@ -124,14 +126,37 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
             </p>
           </div>
           <div className="relative z-10 flex items-center justify-start lg:justify-end gap-3 sm:gap-4">
-            <a href="#" className="transition-transform hover:scale-[1.03] active:scale-95">
-              <img
-                className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
-                alt="Download on the App Store"
-                src="/appstore.png"
-              />
-            </a>
-            <a href="#" className="transition-transform hover:scale-[1.03] active:scale-95">
+            {APP_STORE_URL.startsWith("/") ? (
+              <Link
+                to={APP_STORE_URL}
+                className="transition-transform hover:scale-[1.03] active:scale-95"
+              >
+                <img
+                  className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
+                  alt="Download on the App Store"
+                  src="/appstore.png"
+                />
+              </Link>
+            ) : (
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-transform hover:scale-[1.03] active:scale-95"
+              >
+                <img
+                  className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
+                  alt="Download on the App Store"
+                  src="/appstore.png"
+                />
+              </a>
+            )}
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-transform hover:scale-[1.03] active:scale-95"
+            >
               <img
                 className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
                 alt="Get it on Google Play"
@@ -204,11 +229,20 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
                         </p>
                       </div>
                     </div>
-                    <Button className="h-[44px] sm:h-[48px] rounded-[100px] bg-[#0d95fe] px-6 py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0 flex items-center justify-center gap-[7.94px]">
-                      <span className="flex items-center [font-family:'Manrope',Helvetica] text-[15px] font-bold leading-[23.8px] tracking-[0] text-[#f2fafe]">
-                        Try it now
-                      </span>
-                      <ArrowUpRight className="h-4.5 w-4.5 stroke-[2.8] text-white" />
+                    <Button
+                      asChild
+                      className="h-[44px] sm:h-[48px] rounded-[100px] bg-[#0d95fe] px-6 py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0 flex items-center justify-center gap-[7.94px]"
+                    >
+                      <a
+                        href={PLAY_STORE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="flex items-center [font-family:'Manrope',Helvetica] text-[15px] font-bold leading-[23.8px] tracking-[0] text-[#f2fafe]">
+                          Try it now
+                        </span>
+                        <ArrowUpRight className="h-4.5 w-4.5 stroke-[2.8] text-white" />
+                      </a>
                     </Button>
                   </div>
                   <div
