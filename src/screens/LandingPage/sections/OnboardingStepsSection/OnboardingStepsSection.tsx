@@ -1,5 +1,6 @@
 import { Button } from "../../../../components/ui/button";
 import { ArrowUpRight } from "lucide-react";
+import { PLAY_STORE_URL } from "../../../../lib/links";
 
 const steps = [
   {
@@ -35,7 +36,7 @@ export const OnboardingStepsSection = (): JSX.Element => {
   return (
     <section
       id="how-it-works"
-      className="relative w-full bg-white overflow-hidden"
+      className="relative w-full scroll-mt-28 overflow-hidden bg-white"
     >
       <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-12">
 
@@ -61,11 +62,13 @@ export const OnboardingStepsSection = (): JSX.Element => {
             </p>
 
             <Button
-              type="button"
+              asChild
               className="h-[44px] rounded-full bg-[#0D95FE] px-6 hover:bg-[#0D95FE]/90 transition-all duration-300 font-bold text-white shadow-md text-[13.5px] flex items-center gap-1.5 border-0"
             >
-              <span>Try it now</span>
-              <ArrowUpRight className="h-4 w-4 stroke-[2.8]" />
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <span>Try it now</span>
+                <ArrowUpRight className="h-4 w-4 stroke-[2.8]" />
+              </a>
             </Button>
           </div>
 

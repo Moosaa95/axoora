@@ -1,5 +1,6 @@
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
+import { PLAY_STORE_URL } from "../../../../lib/links";
 
 const cta = {
   label: "Try it now",
@@ -24,17 +25,19 @@ export const TrustValidationSection = (): JSX.Element => {
               </p>
             </header>
             <Button
-              type="button"
+              asChild
               className="h-auto gap-[7.94px] rounded-[7.94px] bg-cta px-[23.82px] py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-cta/90"
             >
-              <span className="[font-family:'Manrope',Helvetica] text-[15.9px] font-medium leading-[23.8px] tracking-[0] text-[#f2fafe]">
-                {cta.label}
-              </span>
-              <img
-                className="h-[20.76px] w-[20.76px]"
-                alt={cta.iconAlt}
-                src={cta.iconSrc}
-              />
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <span className="[font-family:'Manrope',Helvetica] text-[15.9px] font-medium leading-[23.8px] tracking-[0] text-[#f2fafe]">
+                  {cta.label}
+                </span>
+                <img
+                  className="h-[20.76px] w-[20.76px]"
+                  alt={cta.iconAlt}
+                  src={cta.iconSrc}
+                />
+              </a>
             </Button>
           </div>
         </CardContent>

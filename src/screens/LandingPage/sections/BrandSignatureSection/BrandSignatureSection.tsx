@@ -1,22 +1,7 @@
 import { Link } from "react-router-dom";
-import { Button } from "../../../../components/ui/button";
 import { Separator } from "../../../../components/ui/separator";
 import { ArrowUpRight } from "lucide-react";
-
-const socialLinks = [
-  {
-    label: "WhatsApp",
-  },
-  {
-    label: "Instagram",
-  },
-  {
-    label: "X (Twitter)",
-  },
-  {
-    label: "Facebook",
-  },
-];
+import { socialLinks } from "../../../../lib/links";
 
 export const BrandSignatureSection = (): JSX.Element => {
   return (
@@ -26,17 +11,29 @@ export const BrandSignatureSection = (): JSX.Element => {
           <ul className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 md:gap-x-[57.45px] gap-y-4 md:gap-y-6">
             {socialLinks.map((link) => (
               <li key={link.label}>
-                <Button
-                  variant="ghost"
-                  className="h-auto p-0 text-text-sec hover:bg-transparent hover:text-text-primary"
-                >
-                  <span className="inline-flex items-center gap-[17.93px]">
+                {link.href.startsWith("/") ? (
+                  <Link
+                    to={link.href}
+                    className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                  >
                     <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
                       {link.label}
                     </span>
                     <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
-                  </span>
-                </Button>
+                  </Link>
+                ) : (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                  >
+                    <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
+                      {link.label}
+                    </span>
+                    <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
+                  </a>
+                )}
               </li>
             ))}
           </ul>

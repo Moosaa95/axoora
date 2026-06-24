@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "../../../../components/ui/accordion";
 import { Button } from "../../../../components/ui/button";
+import { WHATSAPP_URL } from "../../../../lib/links";
 
 const faqItems = [
   {
@@ -61,7 +62,10 @@ const faqItems = [
 
 export const MoneyManagementCTASection = (): JSX.Element => {
   return (
-    <section className="relative w-full overflow-hidden bg-[#dff0ff]/90 px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <section
+      id="faq"
+      className="relative w-full scroll-mt-28 overflow-hidden bg-[#dff0ff]/90 px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+    >
       <div className="pointer-events-none absolute right-[-34px] top-[-9px] h-[163px] w-[145px] rotate-90 rounded-[11.24px_11.24px_562.07px_11.24px] bg-black" />
       <div className="mx-auto flex w-full max-w-[1000px] flex-col items-center">
         <Button
@@ -77,16 +81,21 @@ export const MoneyManagementCTASection = (): JSX.Element => {
           <h2 className="[font-family:'Satoshi-Bold',Helvetica] text-[24px] font-bold leading-[32px] tracking-[-1.2px] text-text-primary sm:text-[32px] sm:leading-[40px] lg:text-[40px] lg:leading-[50px]">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 flex flex-wrap items-center justify-center text-center [font-family:'Satoshi-Medium',Helvetica] text-base font-normal leading-6 tracking-[0] text-text-sec">
+          <p
+            id="support"
+            className="mt-4 flex scroll-mt-28 flex-wrap items-center justify-center text-center [font-family:'Satoshi-Medium',Helvetica] text-base font-normal leading-6 tracking-[0] text-text-sec"
+          >
             <span className="font-medium text-[#5b5b5b]">
               Can&apos;t find what you&apos;re looking for?{" "}
             </span>
-            <button
-              type="button"
-              className="[font-family:'Satoshi-Bold',Helvetica] font-bold text-[#0f0f0f]"
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="[font-family:'Satoshi-Bold',Helvetica] font-bold text-[#0f0f0f] hover:underline"
             >
               Chat with us
-            </button>
+            </a>
             <span className="font-medium text-[#5b5b5b]">.</span>
           </p>
         </header>

@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "../../../../components/ui/card";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../../../../lib/links";
 
 const ctaContent = {
   title: "Ready to Manage Your Money Effectively?",
@@ -21,9 +23,45 @@ const glowItems = [
   },
 ];
 
+const StoreLink = ({
+  href,
+  alt,
+  src,
+}: {
+  href: string;
+  alt: string;
+  src: string;
+}): JSX.Element => {
+  const className = "transition-transform hover:scale-[1.03] active:scale-95";
+  const image = (
+    <img
+      className="h-[60px] sm:h-[72px] lg:h-[80px] w-auto object-contain"
+      alt={alt}
+      src={src}
+    />
+  );
+
+  if (href.startsWith("/")) {
+    return (
+      <Link to={href} className={className}>
+        {image}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {image}
+    </a>
+  );
+};
+
 export const AppDownloadCTASection = (): JSX.Element => {
   return (
-    <section className="relative w-full overflow-hidden bg-x-171717 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      id="download"
+      className="relative w-full scroll-mt-28 overflow-hidden bg-x-171717 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+    >
       <div className="absolute inset-0 overflow-hidden">
         {glowItems.map((glow) => (
           <div key={glow.key} className={glow.className} />
@@ -46,20 +84,16 @@ export const AppDownloadCTASection = (): JSX.Element => {
               </p>
             </header>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-2">
-              <a href="#" className="transition-transform hover:scale-[1.03] active:scale-95">
-                <img
-                  className="h-[60px] sm:h-[72px] lg:h-[80px] w-auto object-contain"
-                  alt="Download on the App Store"
-                  src="/appstore.png"
-                />
-              </a>
-              <a href="#" className="transition-transform hover:scale-[1.03] active:scale-95">
-                <img
-                  className="h-[60px] sm:h-[72px] lg:h-[80px] w-auto object-contain"
-                  alt="Get it on Google Play"
-                  src="/playstore.png"
-                />
-              </a>
+              <StoreLink
+                href={APP_STORE_URL}
+                alt="Download on the App Store"
+                src="/appstore.png"
+              />
+              <StoreLink
+                href={PLAY_STORE_URL}
+                alt="Get it on Google Play"
+                src="/playstore.png"
+              />
             </div>
           </CardContent>
         </Card>
