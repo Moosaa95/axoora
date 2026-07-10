@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "../../components/ui/accordion";
 
-const navItems = ["How It Works", "About", "FAQ", "Support", "Contact Us"];
+const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
 const missionText = `We are on a mission to build Africa's most trusted and accessible financial super-app — one that works for everyone, everywhere.
 

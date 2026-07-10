@@ -4,7 +4,7 @@ import { Button } from "../../../../components/ui/button";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PLAY_STORE_URL } from "../../../../lib/links";
 
-const navItems = ["How It Works", "About", "FAQ", "Support", "Contact Us"];
+const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
 const getNavHref = (item: string): string => {
   if (item === "About") return "/about";

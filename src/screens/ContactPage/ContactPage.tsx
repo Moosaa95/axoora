@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Menu, X, Phone, Clock, Mail } from "lucide-react";
 import { Button } from "../../components/ui/button";
 
-const navItems = ["How It Works", "About", "FAQ", "Support", "Contact Us"];
+const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
 export const ContactPage = (): JSX.Element => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
