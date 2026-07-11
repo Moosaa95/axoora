@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "../../components/ui/button";
-import { socialLinks } from "../../lib/links";
+import { socialLinks, getStoreUrl } from "../../lib/links";
 import {
   Accordion,
   AccordionContent,
@@ -148,11 +148,13 @@ export const AboutPage = (): JSX.Element => {
               </ul>
               <div className="flex items-center gap-2 lg:gap-3">
                 <Button
-                  type="button"
+                  asChild
                   className="flex h-[36px] lg:h-[44px] shrink-0 rounded-full bg-[#0D95FE] px-4 lg:px-6 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-[12px] lg:text-[13px] items-center gap-1.5 border-0 tracking-wide"
                 >
-                  <span>Try it now</span>
-                  <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
+                  <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
+                    <span>Try it now</span>
+                    <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
+                  </a>
                 </Button>
                 <button
                   type="button"
@@ -208,9 +210,11 @@ export const AboutPage = (): JSX.Element => {
                 ))}
               </ul>
               <div className="mt-auto">
-                <Button type="button" className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0">
-                  <span>Try it now</span>
-                  <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
+                <Button asChild className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0">
+                  <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
+                    <span>Try it now</span>
+                    <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
+                  </a>
                 </Button>
               </div>
             </div>

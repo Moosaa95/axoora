@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../../../../components/ui/button";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { PLAY_STORE_URL } from "../../../../lib/links";
+import { getStoreUrl } from "../../../../lib/links";
 
 const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
@@ -91,7 +91,7 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
                 asChild
                 className="flex h-[36px] lg:h-[44px] shrink-0 rounded-full bg-[#0D95FE] px-4 lg:px-6 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-[12px] lg:text-[13px] items-center gap-1.5 border-0 tracking-wide"
               >
-                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
                   <span>Try it now</span>
                   <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
                 </a>
@@ -215,7 +215,7 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
                 asChild
                 className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 transition-all duration-300 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0 tracking-wide"
               >
-                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
                   <span>Try it now</span>
                   <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
                 </a>
