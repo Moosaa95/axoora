@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "../../components/ui/button";
+import { socialLinks } from "../../lib/links";
 import {
   Accordion,
   AccordionContent,
@@ -390,17 +391,34 @@ export const AboutPage = (): JSX.Element => {
 
       {/* ── FOOTER ─────────────────────────────── */}
       <footer className="relative w-full bg-white">
-        <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[163px] md:px-[120px]">
+        <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[80px] md:pt-[163px] md:px-[120px]">
           <nav aria-label="Social links" className="w-full">
-            <ul className="flex flex-wrap items-center justify-center gap-x-[57.45px] gap-y-6">
-              {["WhatsApp", "Instagram", "X (Twitter)", "Facebook"].map((label) => (
-                <li key={label}>
-                  <Button variant="ghost" className="h-auto p-0 text-text-sec hover:bg-transparent hover:text-text-primary">
-                    <span className="inline-flex items-center gap-[17.93px]">
-                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">{label}</span>
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 md:gap-x-[57.45px] gap-y-4 md:gap-y-6">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  {link.href.startsWith("/") ? (
+                    <Link
+                      to={link.href}
+                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                    >
+                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
+                        {link.label}
+                      </span>
                       <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
-                    </span>
-                  </Button>
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                    >
+                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
+                        {link.label}
+                      </span>
+                      <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -416,12 +434,17 @@ export const AboutPage = (): JSX.Element => {
             </button>
           </div>
           <div className="mt-[129px] w-full">
-            <div className="h-0.5 w-full bg-grey-05 bg-[#e5e5e5]" />
+            <div className="h-0.5 w-full bg-text-sec" />
           </div>
           <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex flex-wrap items-center gap-4">
-              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">AXOORA FINANCIAL TECHNOLOGIES LIMITED</p>
-              <span aria-hidden="true" className="h-4 w-4 rounded-lg bg-[#5b5b5b]" />
+              <p className="[font-family:'Manrope',Helvetica] whitespace-nowrap text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary">
+                AXXORA AI 2026
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 rounded-lg bg-text-sec"
+              />
               <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">All right reserved</p>
             </div>
             <div className="flex flex-wrap items-center gap-6">
