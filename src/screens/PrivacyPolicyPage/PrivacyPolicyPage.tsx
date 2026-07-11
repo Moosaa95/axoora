@@ -1028,7 +1028,7 @@ export const PrivacyPolicyPage = (): JSX.Element => {
                 and handling data subject rights requests.
               </p>
               <p className="font-semibold text-[#0D95FE]">
-                Email: legal@axoora.ai
+                Email: support@axoora.ai
                 <br />
                 Phone: +2348138076729
               </p>
@@ -1114,7 +1114,7 @@ export const PrivacyPolicyPage = (): JSX.Element => {
                   Street Maitama, Abuja
                 </p>
                 <p className="font-semibold text-[#0D95FE]">
-                  Email: contact@axoora.ai
+                  Email: support@axoora.ai
                 </p>
                 <p className="font-semibold text-[#0D95FE]">
                   Phone: +2348138076729

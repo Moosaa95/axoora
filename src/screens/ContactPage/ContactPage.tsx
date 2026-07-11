@@ -1,6 +1,8 @@
 import { useState } from "react";
+
+import { ArrowUpRight, Clock, Mail, Menu, Phone, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Menu, X, Phone, Clock, Mail } from "lucide-react";
+
 import { Button } from "../../components/ui/button";
 import { socialLinks } from "../../lib/links";
 
@@ -15,15 +17,62 @@ export const ContactPage = (): JSX.Element => {
     message: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch(
+        "https://api.usesendcore.com/api/v1/emails/send",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": import.meta.env.VITE_SENDCORE_API_KEY,
+          },
+          body: JSON.stringify({
+            from: formData.email,
+            to: import.meta.env.VITE_SENDCORE_TO_EMAIL,
+            subject: `New Contact from ${formData.name}`,
+            replyTo: formData.email,
+            html: `
+            <div style="font-family: sans-serif; padding: 20px;">
+              <h2 style="color: #0F0F0F;">New Contact Form Submission</h2>
+              <p><strong>Name:</strong> ${formData.name}</p>
+              <p><strong>Email:</strong> ${formData.email}</p>
+              <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
+              <p><strong>Message:</strong></p>
+              <p style="white-space: pre-wrap;">${formData.message}</p>
+            </div>
+          `,
+            text: `New Contact Form Submission\n\nName: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
+          }),
+        },
+      );
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(
+          data.message || data.error || `Failed to send (${res.status})`,
+        );
+      }
+
+      setIsSubmitted(true);
       setFormData({ name: "", email: "", message: "" });
-    }, 3000);
+      setTimeout(() => setIsSubmitted(false), 5000);
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -32,7 +81,10 @@ export const ContactPage = (): JSX.Element => {
       <section className="relative w-full overflow-hidden bg-[#f9fafc] py-6 sm:py-8 lg:py-10">
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.06]"
-          style={{ backgroundImage: `linear-gradient(to right, #000 1px, transparent 1px)`, backgroundSize: "48px 100%" }}
+          style={{
+            backgroundImage: `linear-gradient(to right, #000 1px, transparent 1px)`,
+            backgroundSize: "48px 100%",
+          }}
         />
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-4 sm:px-6 lg:px-12">
           <header className="w-full">
@@ -40,11 +92,20 @@ export const ContactPage = (): JSX.Element => {
               <div className="flex items-center">
                 <button
                   type="button"
-                  onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+                  onClick={() => {
+                    navigate("/");
+                    setTimeout(
+                      () => window.scrollTo({ top: 0, behavior: "smooth" }),
+                      50,
+                    );
+                  }}
                   aria-label="Axoora home"
-                  className="bg-transparent border-0 p-0 cursor-pointer"
-                >
-                  <img className="h-[30px] w-auto shrink-0 select-none" alt="axoora logo" src="/logo-white.svg" />
+                  className="bg-transparent border-0 p-0 cursor-pointer">
+                  <img
+                    className="h-[30px] w-auto shrink-0 select-none"
+                    alt="axoora logo"
+                    src="/logo-white.svg"
+                  />
                 </button>
               </div>
               <ul className="hidden flex-1 items-center justify-center gap-8 lg:gap-10 lg:flex">
@@ -53,22 +114,23 @@ export const ContactPage = (): JSX.Element => {
                     {item === "Contact Us" ? (
                       <Link
                         to="/contact"
-                        className="text-[13.5px] font-semibold tracking-[0.1px] text-white transition-colors hover:text-white/80 font-sans border-b border-white/60 pb-0.5"
-                      >
+                        className="text-[13.5px] font-semibold tracking-[0.1px] text-white transition-colors hover:text-white/80 font-sans border-b border-white/60 pb-0.5">
                         {item}
                       </Link>
                     ) : item === "About" ? (
                       <Link
                         to="/about"
-                        className="text-[13.5px] font-normal tracking-[0.1px] text-gray-300 transition-colors hover:text-white font-sans"
-                      >
+                        className="text-[13.5px] font-normal tracking-[0.1px] text-gray-300 transition-colors hover:text-white font-sans">
                         {item}
                       </Link>
                     ) : (
                       <Link
-                        to={item === "How It Works" ? "/#how-it-works" : `/#${item.toLowerCase().replace(/\s+/g, "-")}`}
-                        className="text-[13.5px] font-normal tracking-[0.1px] text-gray-300 transition-colors hover:text-white font-sans"
-                      >
+                        to={
+                          item === "How It Works"
+                            ? "/#how-it-works"
+                            : `/#${item.toLowerCase().replace(/\s+/g, "-")}`
+                        }
+                        className="text-[13.5px] font-normal tracking-[0.1px] text-gray-300 transition-colors hover:text-white font-sans">
                         {item}
                       </Link>
                     )}
@@ -78,16 +140,14 @@ export const ContactPage = (): JSX.Element => {
               <div className="flex items-center gap-2 lg:gap-3">
                 <Button
                   type="button"
-                  className="flex h-[36px] lg:h-[44px] shrink-0 rounded-full bg-[#0D95FE] px-4 lg:px-6 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-[12px] lg:text-[13px] items-center gap-1.5 border-0 tracking-wide"
-                >
+                  className="flex h-[36px] lg:h-[44px] shrink-0 rounded-full bg-[#0D95FE] px-4 lg:px-6 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-[12px] lg:text-[13px] items-center gap-1.5 border-0 tracking-wide">
                   <span>Try it now</span>
                   <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
                 </Button>
                 <button
                   type="button"
                   className="flex lg:hidden items-center justify-center p-1.5 text-white hover:bg-white/10 rounded-full transition-colors"
-                  onClick={() => setIsMobileMenuOpen(true)}
-                >
+                  onClick={() => setIsMobileMenuOpen(true)}>
                   <Menu className="w-6 h-6" />
                 </button>
               </div>
@@ -98,10 +158,15 @@ export const ContactPage = (): JSX.Element => {
         {/* Mobile Menu Overlay */}
         {isMobileMenuOpen && (
           <div className="fixed inset-0 z-[100] flex justify-end lg:hidden">
-            <div className="absolute inset-0 bg-black/50 transition-opacity" onClick={() => setIsMobileMenuOpen(false)} />
+            <div
+              className="absolute inset-0 bg-black/50 transition-opacity"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
             <div className="relative w-[75%] max-w-sm bg-white h-full flex flex-col pt-8 px-8 pb-12 shadow-2xl animate-in slide-in-from-right duration-300 border-l-4 border-[#0D95FE]">
               <div className="flex justify-end mb-12">
-                <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 border border-gray-800 rounded-full text-gray-800 hover:bg-gray-100 transition-colors">
+                <button
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-2 border border-gray-800 rounded-full text-gray-800 hover:bg-gray-100 transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -112,24 +177,21 @@ export const ContactPage = (): JSX.Element => {
                       <Link
                         to="/contact"
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="text-[#0D95FE] font-sans text-[17px] font-semibold border-b-2 border-[#0D95FE] pb-1"
-                      >
+                        className="text-[#0D95FE] font-sans text-[17px] font-semibold border-b-2 border-[#0D95FE] pb-1">
                         {item}
                       </Link>
                     ) : item === "About" ? (
                       <Link
                         to="/about"
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="text-gray-800 font-sans text-[17px] font-normal"
-                      >
+                        className="text-gray-800 font-sans text-[17px] font-normal">
                         {item}
                       </Link>
                     ) : (
                       <Link
                         to={`/#${item.toLowerCase().replace(/\s+/g, "-")}`}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="text-gray-800 font-sans text-[17px] font-normal"
-                      >
+                        className="text-gray-800 font-sans text-[17px] font-normal">
                         {item}
                       </Link>
                     )}
@@ -137,7 +199,9 @@ export const ContactPage = (): JSX.Element => {
                 ))}
               </ul>
               <div className="mt-auto">
-                <Button type="button" className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0">
+                <Button
+                  type="button"
+                  className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0">
                   <span>Try it now</span>
                   <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
                 </Button>
@@ -172,7 +236,9 @@ export const ContactPage = (): JSX.Element => {
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-sm font-bold text-[#0F0F0F] font-sans">
+                  <label
+                    htmlFor="name"
+                    className="text-sm font-bold text-[#0F0F0F] font-sans">
                     Name
                   </label>
                   <input
@@ -181,12 +247,16 @@ export const ContactPage = (): JSX.Element => {
                     required
                     placeholder="Emmanuel Paradigm"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
                     className="w-full px-5 py-4 rounded-[14px] bg-[#f3f3f5] border-0 text-sm text-[#0F0F0F] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0D95FE] transition-all font-sans"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-sm font-bold text-[#0F0F0F] font-sans">
+                  <label
+                    htmlFor="email"
+                    className="text-sm font-bold text-[#0F0F0F] font-sans">
                     Email
                   </label>
                   <input
@@ -195,14 +265,18 @@ export const ContactPage = (): JSX.Element => {
                     required
                     placeholder="you@gmail.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     className="w-full px-5 py-4 rounded-[14px] bg-[#f3f3f5] border-0 text-sm text-[#0F0F0F] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0D95FE] transition-all font-sans"
                   />
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-bold text-[#0F0F0F] font-sans">
+                <label
+                  htmlFor="message"
+                  className="text-sm font-bold text-[#0F0F0F] font-sans">
                   Message/Special Request
                 </label>
                 <textarea
@@ -211,7 +285,9 @@ export const ContactPage = (): JSX.Element => {
                   rows={6}
                   placeholder="Your Message here"
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
                   className="w-full px-5 py-4 rounded-[14px] bg-[#f3f3f5] border-0 text-sm text-[#0F0F0F] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0D95FE] transition-all font-sans resize-none h-[160px]"
                 />
               </div>
@@ -219,15 +295,25 @@ export const ContactPage = (): JSX.Element => {
               <div className="pt-2">
                 <Button
                   type="submit"
-                  disabled={isSubmitted}
-                  className="inline-flex h-[48px] rounded-full bg-[#0D95FE] px-8 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-sm items-center gap-1.5 border-0 tracking-wide"
-                >
-                  <span>{isSubmitted ? "Sending..." : "Submit"}</span>
+                  disabled={isLoading || isSubmitted}
+                  className="inline-flex h-[48px] rounded-full bg-[#0D95FE] px-8 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-sm items-center gap-1.5 border-0 tracking-wide disabled:opacity-60">
+                  <span>
+                    {isLoading
+                      ? "Sending..."
+                      : isSubmitted
+                        ? "Sent!"
+                        : "Submit"}
+                  </span>
                   <ArrowUpRight className="h-4 w-4 stroke-[2.8]" />
                 </Button>
                 {isSubmitted && (
                   <p className="text-emerald-600 text-xs font-semibold mt-3 font-sans animate-fade-in">
                     Thank you! Your message has been sent successfully.
+                  </p>
+                )}
+                {error && (
+                  <p className="text-red-500 text-xs font-semibold mt-3 font-sans animate-fade-in">
+                    {error}
                   </p>
                 )}
               </div>
@@ -256,8 +342,12 @@ export const ContactPage = (): JSX.Element => {
                   <Phone className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">Call & WhatsApp</h3>
-                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">+234 813 807 6729</p>
+                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">
+                    Call & WhatsApp
+                  </h3>
+                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">
+                    +234 813 807 6729
+                  </p>
                 </div>
               </div>
 
@@ -267,8 +357,12 @@ export const ContactPage = (): JSX.Element => {
                   <Clock className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">Working Hours</h3>
-                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">24/7</p>
+                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">
+                    Working Hours
+                  </h3>
+                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">
+                    24/7
+                  </p>
                 </div>
               </div>
 
@@ -278,7 +372,9 @@ export const ContactPage = (): JSX.Element => {
                   <Mail className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">Write to us</h3>
+                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">
+                    Write to us
+                  </h3>
                   <p className="text-sm font-semibold text-[#0d95fe] hover:underline font-sans">
                     <a href="mailto:support@axoora.ai">support@axoora.ai</a>
                   </p>
@@ -299,8 +395,7 @@ export const ContactPage = (): JSX.Element => {
                   {link.href.startsWith("/") ? (
                     <Link
                       to={link.href}
-                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
-                    >
+                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary">
                       <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
                         {link.label}
                       </span>
@@ -311,8 +406,7 @@ export const ContactPage = (): JSX.Element => {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
-                    >
+                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary">
                       <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
                         {link.label}
                       </span>
@@ -326,11 +420,20 @@ export const ContactPage = (): JSX.Element => {
           <div className="mt-[45px] flex w-full justify-center">
             <button
               type="button"
-              onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+              onClick={() => {
+                navigate("/");
+                setTimeout(
+                  () => window.scrollTo({ top: 0, behavior: "smooth" }),
+                  50,
+                );
+              }}
               aria-label="Axoora home"
-              className="bg-transparent border-0 p-0 cursor-pointer"
-            >
-              <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+              className="bg-transparent border-0 p-0 cursor-pointer">
+              <img
+                className="h-[120px] w-auto object-contain md:h-[150px]"
+                alt="axoora logo"
+                src="/logo-black.svg"
+              />
             </button>
           </div>
           <div className="mt-[129px] w-full">
@@ -338,27 +441,30 @@ export const ContactPage = (): JSX.Element => {
           </div>
           <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex flex-wrap items-center gap-4">
-              <p className="[font-family:'Manrope',Helvetica] whitespace-nowrap text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary">
+              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
                 AXXORA AI 2026
               </p>
               <span
                 aria-hidden="true"
                 className="h-4 w-4 rounded-lg bg-text-sec"
               />
-              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">All right reserved</p>
+              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
+                All right reserved
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-6">
               <Link
                 to="/privacy"
-                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec"
-              >
+                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec">
                 Privacy Policy
               </Link>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#5b5b5b] opacity-40" />
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#5b5b5b] opacity-40"
+              />
               <Link
                 to="/terms"
-                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec"
-              >
+                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec">
                 Terms of Service
               </Link>
             </div>

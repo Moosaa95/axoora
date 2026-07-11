@@ -1316,7 +1316,7 @@ export const TermsPage = (): JSX.Element => {
                 fairly. If you have a complaint about the Services, you may
                 submit it through any of the following channels: (a) the in-app
                 complaints or support feature; (b) email to
-                contact@axoora.ai; or (c) telephone at +2348138076729.
+                support@axoora.ai; or (c) telephone at +2348138076729.
               </p>
               <p>
                 22.2. Upon receipt of your complaint, we will: (a) acknowledge
@@ -1607,7 +1607,7 @@ export const TermsPage = (): JSX.Element => {
                   Street Maitama, Abuja
                 </p>
                 <p className="font-semibold text-[#0D95FE]">
-                  Email: contact@axoora.ai
+                  Email: support@axoora.ai
                 </p>
                 <p className="font-semibold text-[#0D95FE]">
                   Telephone: +2348138076729
