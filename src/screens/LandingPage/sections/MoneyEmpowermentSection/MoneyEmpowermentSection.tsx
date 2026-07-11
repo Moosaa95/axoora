@@ -1,6 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
+
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
-import { ArrowUpRight } from "lucide-react";
 
 const steps = [
   {
@@ -52,17 +53,20 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
                 Download the App
               </h2>
               <p className="max-w-[360px] [font-family:'Manrope',Helvetica] text-[14px] font-medium leading-[1.65] tracking-[0] text-[#5b5b5b] sm:text-[15px] lg:text-[16px]">
-                Send money, pay bills and save. Manage your money with AXOORA AI.
+                Send money, pay bills and save. Manage your money with AXOORA
+                AI.
               </p>
             </header>
             <Button
               type="button"
-              className="mt-1 inline-flex h-[34px] items-center justify-center gap-1.5 rounded-full bg-[#0d95fe] px-4 py-2 shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0"
-            >
+              className="mt-1 inline-flex h-[34px] items-center justify-center gap-1.5 rounded-full bg-[#0d95fe] px-4 py-2 shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0">
               <span className="text-[12px] [font-family:'Manrope',Helvetica] font-bold leading-none tracking-[0] text-[#f2fafe]">
                 Try now
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.8] text-white" aria-hidden="true" />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 stroke-[2.8] text-white"
+                aria-hidden="true"
+              />
             </Button>
           </div>
           <div className="relative z-10 flex justify-center lg:justify-end">
@@ -78,15 +82,14 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
                   width: "38.6%",
                   height: "56.8%",
                   borderRadius: "22px",
-                }}
-              >
+                }}>
                 <img
                   src="/get-screen.svg"
                   alt="Phone screen"
                   className="w-full h-full object-cover"
                 />
               </button>
-              
+
               {/* Hand on top */}
               <img
                 src="/get-hand.svg"
@@ -100,10 +103,10 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
           {steps.map((step) => (
             <Card
               key={step.number}
-              className={`rounded-[26px] border-0 shadow-none ${step.backgroundClass}`}
-            >
+              className={`rounded-[26px] border-0 shadow-none ${step.backgroundClass}`}>
               <CardContent className="flex min-h-[210px] items-center justify-center px-6 py-7 sm:px-7">
-                <div className={`flex w-full flex-col items-center gap-4 text-center ${step.contentWidthClass}`}>
+                <div
+                  className={`flex w-full flex-col items-center gap-4 text-center ${step.contentWidthClass}`}>
                   <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white shadow-sm">
                     <span className="[font-family:'Manrope',Helvetica] text-[14px] font-bold leading-none tracking-[0] text-[#0f0f0f]">
                       {step.number}
