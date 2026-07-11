@@ -39,11 +39,18 @@ export const BrandSignatureSection = (): JSX.Element => {
           </ul>
         </nav>
         <div className="mt-[45px] flex w-full justify-center">
-          <img
-            className="h-[120px] w-auto object-contain md:h-[150px]"
-            alt="axoora logo"
-            src="/logo-black.svg"
-          />
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll to top"
+            className="bg-transparent border-0 p-0 cursor-pointer"
+          >
+            <img
+              className="h-[120px] w-auto object-contain md:h-[150px]"
+              alt="axoora logo"
+              src="/logo-black.svg"
+            />
+          </button>
         </div>
         <div className="mt-[129px] w-full">
           <Separator className="h-0.5 w-full bg-grey-05" />

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "../../components/ui/button";
+import { socialLinks, getStoreUrl } from "../../lib/links";
 import {
   Accordion,
   AccordionContent,
@@ -9,7 +10,7 @@ import {
   AccordionTrigger,
 } from "../../components/ui/accordion";
 
-const navItems = ["How It Works", "About", "FAQ", "Support", "Contact Us"];
+const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
 const missionText = `We are on a mission to build Africa's most trusted and accessible financial super-app — one that works for everyone, everywhere.
 
@@ -88,12 +89,13 @@ const faqItems = [
   { id: "a-6", question: "What are the transaction limits?", answer: "Limits are tier-based on your KYC status:\n• Tier 0 (No KYC): ₦10,000/day\n• Tier 1 (BVN verified): ₦100,000/day\n• Tier 2 (NIN verified): ₦1,000,000/day\n• Tier 3 (Address verified): Unlimited\nYou can upgrade your tier in-app." },
   { id: "a-7", question: "What currencies can I use?", answer: "AXOORA AI primarily supports Nigerian Naira (₦) for local transfers, bills, and wallets. Our built-in global eSIM feature lets you buy high-speed travel data plans for over 100 countries using your Naira balance." },
   { id: "a-8", question: "Are there any hidden fees?", answer: "No. All transaction costs, transfer fees, and bill payment charges are clearly displayed upfront before you confirm any payment. What you see is exactly what is debited." },
-  { id: "a-9", question: "Can I use AXOORA for my business?", answer: "Yes! You can apply to become an approved AXOORA Merchant directly in the app or by emailing support@axooraai.ai. Once verified, you can accept secure payments via @username or QR scan, and access a dedicated admin dashboard." },
+  { id: "a-9", question: "Can I use AXOORA for my business?", answer: "Yes! You can apply to become an approved AXOORA Merchant directly in the app or by emailing support@axoora.ai. Once verified, you can accept secure payments via @username or QR scan, and access a dedicated admin dashboard." },
   { id: "a-10", question: "How do I get started?", answer: "Download the AXOORA AI app on iOS or Android, sign up with your phone number or email, and complete the quick KYC verification (BVN/NIN) to instantly get your dedicated account number and wallet." },
 ];
 
 export const AboutPage = (): JSX.Element => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <main className="w-full bg-white">
@@ -107,9 +109,14 @@ export const AboutPage = (): JSX.Element => {
           <header className="w-full">
             <nav className="flex h-[68px] w-full items-center justify-between gap-6 rounded-full bg-[#020F2E] pl-8 pr-3 shadow-xl max-w-[1200px] mx-auto border border-white/5">
               <div className="flex items-center">
-                <Link to="/">
+                <button
+                  type="button"
+                  onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+                  aria-label="Axoora home"
+                  className="bg-transparent border-0 p-0 cursor-pointer"
+                >
                   <img className="h-[30px] w-auto shrink-0 select-none" alt="axoora logo" src="/logo-white.svg" />
-                </Link>
+                </button>
               </div>
               <ul className="hidden flex-1 items-center justify-center gap-8 lg:gap-10 lg:flex">
                 {navItems.map((item) => (
@@ -141,11 +148,13 @@ export const AboutPage = (): JSX.Element => {
               </ul>
               <div className="flex items-center gap-2 lg:gap-3">
                 <Button
-                  type="button"
+                  asChild
                   className="flex h-[36px] lg:h-[44px] shrink-0 rounded-full bg-[#0D95FE] px-4 lg:px-6 hover:bg-[#0D95FE]/95 transition-all duration-300 font-bold text-white shadow-md text-[12px] lg:text-[13px] items-center gap-1.5 border-0 tracking-wide"
                 >
-                  <span>Try it now</span>
-                  <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
+                  <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
+                    <span>Try it now</span>
+                    <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
+                  </a>
                 </Button>
                 <button
                   type="button"
@@ -201,9 +210,11 @@ export const AboutPage = (): JSX.Element => {
                 ))}
               </ul>
               <div className="mt-auto">
-                <Button type="button" className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0">
-                  <span>Try it now</span>
-                  <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
+                <Button asChild className="w-auto inline-flex h-[42px] rounded-full bg-[#0D95FE] px-7 hover:bg-[#0D95FE]/95 font-medium text-white shadow-md text-[13px] items-center justify-center gap-1.5 border-0">
+                  <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
+                    <span>Try it now</span>
+                    <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
+                  </a>
                 </Button>
               </div>
             </div>
@@ -384,31 +395,60 @@ export const AboutPage = (): JSX.Element => {
 
       {/* ── FOOTER ─────────────────────────────── */}
       <footer className="relative w-full bg-white">
-        <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[163px] md:px-[120px]">
+        <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[80px] md:pt-[163px] md:px-[120px]">
           <nav aria-label="Social links" className="w-full">
-            <ul className="flex flex-wrap items-center justify-center gap-x-[57.45px] gap-y-6">
-              {["WhatsApp", "Instagram", "X (Twitter)", "Facebook"].map((label) => (
-                <li key={label}>
-                  <Button variant="ghost" className="h-auto p-0 text-text-sec hover:bg-transparent hover:text-text-primary">
-                    <span className="inline-flex items-center gap-[17.93px]">
-                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">{label}</span>
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 md:gap-x-[57.45px] gap-y-4 md:gap-y-6">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  {link.href.startsWith("/") ? (
+                    <Link
+                      to={link.href}
+                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                    >
+                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
+                        {link.label}
+                      </span>
                       <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
-                    </span>
-                  </Button>
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                    >
+                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
+                        {link.label}
+                      </span>
+                      <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
           </nav>
           <div className="mt-[45px] flex w-full justify-center">
-            <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            <button
+              type="button"
+              onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+              aria-label="Axoora home"
+              className="bg-transparent border-0 p-0 cursor-pointer"
+            >
+              <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            </button>
           </div>
           <div className="mt-[129px] w-full">
-            <div className="h-0.5 w-full bg-grey-05 bg-[#e5e5e5]" />
+            <div className="h-0.5 w-full bg-text-sec" />
           </div>
           <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex flex-wrap items-center gap-4">
-              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">AXOORA FINANCIAL TECHNOLOGIES LIMITED</p>
-              <span aria-hidden="true" className="h-4 w-4 rounded-lg bg-[#5b5b5b]" />
+              <p className="[font-family:'Manrope',Helvetica] whitespace-nowrap text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary">
+                AXXORA AI 2026
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 rounded-lg bg-text-sec"
+              />
               <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">All right reserved</p>
             </div>
             <div className="flex flex-wrap items-center gap-6">
