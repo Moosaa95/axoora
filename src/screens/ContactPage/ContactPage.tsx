@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X, Phone, Clock, Mail } from "lucide-react";
 import { Button } from "../../components/ui/button";
 
@@ -7,6 +7,7 @@ const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
 export const ContactPage = (): JSX.Element => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -36,9 +37,14 @@ export const ContactPage = (): JSX.Element => {
           <header className="w-full">
             <nav className="flex h-[68px] w-full items-center justify-between gap-6 rounded-full bg-[#020F2E] pl-8 pr-3 shadow-xl max-w-[1200px] mx-auto border border-white/5">
               <div className="flex items-center">
-                <Link to="/">
+                <button
+                  type="button"
+                  onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+                  aria-label="Axoora home"
+                  className="bg-transparent border-0 p-0 cursor-pointer"
+                >
                   <img className="h-[30px] w-auto shrink-0 select-none" alt="axoora logo" src="/logo-white.svg" />
-                </Link>
+                </button>
               </div>
               <ul className="hidden flex-1 items-center justify-center gap-8 lg:gap-10 lg:flex">
                 {navItems.map((item) => (
@@ -151,7 +157,7 @@ export const ContactPage = (): JSX.Element => {
               Contact Us
             </h1>
           </div>
-          <p className="text-base sm:text-lg text-[#5b5b5b] font-medium lg:max-w-[280px] lg:text-right leading-relaxed font-sans pb-1">
+          <p className="text-base sm:text-lg text-[#5b5b5b] font-medium lg:text-right leading-relaxed font-sans pb-1 whitespace-nowrap">
             Tell us how we can be of service to you.
           </p>
         </div>
@@ -250,7 +256,7 @@ export const ContactPage = (): JSX.Element => {
                 </div>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-base font-bold text-[#0F0F0F] font-sans">Call & WhatsApp</h3>
-                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">+234 759 393 3030</p>
+                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">+234 813 807 6729</p>
                 </div>
               </div>
 
@@ -273,7 +279,7 @@ export const ContactPage = (): JSX.Element => {
                 <div className="flex flex-col gap-1">
                   <h3 className="text-base font-bold text-[#0F0F0F] font-sans">Write to us</h3>
                   <p className="text-sm font-semibold text-[#0d95fe] hover:underline font-sans">
-                    <a href="mailto:Info@axoora.ai">Info@axoora.ai</a>
+                    <a href="mailto:support@axoora.ai">support@axoora.ai</a>
                   </p>
                 </div>
               </div>
@@ -300,7 +306,14 @@ export const ContactPage = (): JSX.Element => {
             </ul>
           </nav>
           <div className="mt-[45px] flex w-full justify-center">
-            <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            <button
+              type="button"
+              onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+              aria-label="Axoora home"
+              className="bg-transparent border-0 p-0 cursor-pointer"
+            >
+              <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            </button>
           </div>
           <div className="mt-[129px] w-full">
             <div className="h-0.5 w-full bg-[#e5e5e5]" />

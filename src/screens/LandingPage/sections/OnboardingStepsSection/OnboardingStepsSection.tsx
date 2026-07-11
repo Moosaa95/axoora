@@ -67,7 +67,7 @@ export const OnboardingStepsSection = (): JSX.Element => {
             >
               <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
                 <span>Try it now</span>
-                <ArrowUpRight className="h-4 w-4 stroke-[2.8]" />
+                <ArrowUpRight className="h-4 w-4 lg:h-4.5 lg:w-4.5 stroke-[2.8]" />
               </a>
             </Button>
           </div>

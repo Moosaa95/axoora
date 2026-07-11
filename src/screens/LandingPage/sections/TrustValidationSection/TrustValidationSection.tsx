@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
 import { PLAY_STORE_URL } from "../../../../lib/links";
@@ -24,7 +26,21 @@ export const TrustValidationSection = (): JSX.Element => {
                 Send money, pay bills and save. Manage your money with AXOORA AI
               </p>
             </header>
-            <Button
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+              <Button
+                type="button"
+                className="h-auto gap-[7.94px] rounded-[7.94px] bg-cta px-[23.82px] py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-cta/90">
+                <span className="[font-family:'Manrope',Helvetica] text-[15.9px] font-medium leading-[23.8px] tracking-[0] text-[#f2fafe]">
+                  Try now
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 stroke-[2.8] text-white"
+                  aria-hidden="true"
+                />
+              </Button>
+            </a>
+
+            {/* <Button
               asChild
               className="h-auto gap-[7.94px] rounded-[7.94px] bg-cta px-[23.82px] py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-cta/90"
             >
@@ -38,7 +54,7 @@ export const TrustValidationSection = (): JSX.Element => {
                   src={cta.iconSrc}
                 />
               </a>
-            </Button>
+            </Button> */}
           </div>
         </CardContent>
       </Card>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import {
@@ -88,12 +88,13 @@ const faqItems = [
   { id: "a-6", question: "What are the transaction limits?", answer: "Limits are tier-based on your KYC status:\n• Tier 0 (No KYC): ₦10,000/day\n• Tier 1 (BVN verified): ₦100,000/day\n• Tier 2 (NIN verified): ₦1,000,000/day\n• Tier 3 (Address verified): Unlimited\nYou can upgrade your tier in-app." },
   { id: "a-7", question: "What currencies can I use?", answer: "AXOORA AI primarily supports Nigerian Naira (₦) for local transfers, bills, and wallets. Our built-in global eSIM feature lets you buy high-speed travel data plans for over 100 countries using your Naira balance." },
   { id: "a-8", question: "Are there any hidden fees?", answer: "No. All transaction costs, transfer fees, and bill payment charges are clearly displayed upfront before you confirm any payment. What you see is exactly what is debited." },
-  { id: "a-9", question: "Can I use AXOORA for my business?", answer: "Yes! You can apply to become an approved AXOORA Merchant directly in the app or by emailing support@axooraai.ai. Once verified, you can accept secure payments via @username or QR scan, and access a dedicated admin dashboard." },
+  { id: "a-9", question: "Can I use AXOORA for my business?", answer: "Yes! You can apply to become an approved AXOORA Merchant directly in the app or by emailing support@axoora.ai. Once verified, you can accept secure payments via @username or QR scan, and access a dedicated admin dashboard." },
   { id: "a-10", question: "How do I get started?", answer: "Download the AXOORA AI app on iOS or Android, sign up with your phone number or email, and complete the quick KYC verification (BVN/NIN) to instantly get your dedicated account number and wallet." },
 ];
 
 export const AboutPage = (): JSX.Element => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <main className="w-full bg-white">
@@ -107,9 +108,14 @@ export const AboutPage = (): JSX.Element => {
           <header className="w-full">
             <nav className="flex h-[68px] w-full items-center justify-between gap-6 rounded-full bg-[#020F2E] pl-8 pr-3 shadow-xl max-w-[1200px] mx-auto border border-white/5">
               <div className="flex items-center">
-                <Link to="/">
+                <button
+                  type="button"
+                  onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+                  aria-label="Axoora home"
+                  className="bg-transparent border-0 p-0 cursor-pointer"
+                >
                   <img className="h-[30px] w-auto shrink-0 select-none" alt="axoora logo" src="/logo-white.svg" />
-                </Link>
+                </button>
               </div>
               <ul className="hidden flex-1 items-center justify-center gap-8 lg:gap-10 lg:flex">
                 {navItems.map((item) => (
@@ -400,7 +406,14 @@ export const AboutPage = (): JSX.Element => {
             </ul>
           </nav>
           <div className="mt-[45px] flex w-full justify-center">
-            <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            <button
+              type="button"
+              onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+              aria-label="Axoora home"
+              className="bg-transparent border-0 p-0 cursor-pointer"
+            >
+              <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            </button>
           </div>
           <div className="mt-[129px] w-full">
             <div className="h-0.5 w-full bg-grey-05 bg-[#e5e5e5]" />

@@ -51,7 +51,7 @@ const faqItems = [
   {
     id: "item-9",
     question: "Can I use AXOORA for business?",
-    answer: "Yes! You can apply to become an approved AXOORA Merchant directly in the app or by emailing support@axooraai.ai. Once verified, you can accept secure payments from customers via @username or QR scan, and access a dedicated admin dashboard to manage sales, payouts, and analytics."
+    answer: "Yes! You can apply to become an approved AXOORA Merchant directly in the app or by emailing support@axoora.ai. Once verified, you can accept secure payments from customers via @username or QR scan, and access a dedicated admin dashboard to manage sales, payouts, and analytics."
   },
   {
     id: "item-10",

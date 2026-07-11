@@ -2,11 +2,11 @@ export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.axoora.ai";
 
 /** Update when the iOS App Store listing is available. */
-export const APP_STORE_URL = "/contact";
+export const APP_STORE_URL = "https://testflight.apple.com/join/GJ4CJBpM";
 
-export const WHATSAPP_URL = "https://wa.me/2347593933030";
+export const WHATSAPP_URL = "https://wa.me/message/KRXX7MXGFLJEL1";
 
-export const SUPPORT_EMAIL = "mailto:Info@axoora.ai";
+export const SUPPORT_EMAIL = "mailto:support@axoora.ai";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/axoora.ai?igsh=MXZ2YnY2YzFlMmtsZw=="
 

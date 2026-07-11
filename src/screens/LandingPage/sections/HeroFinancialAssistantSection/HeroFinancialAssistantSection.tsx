@@ -43,13 +43,18 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
         <header className="w-full mb-12 sm:mb-16 lg:mb-20">
           <nav className="flex h-[68px] w-full items-center justify-between gap-6 rounded-full bg-[#020F2E] pl-8 pr-3 shadow-xl max-w-[1200px] mx-auto border border-white/5">
             <div className="flex items-center">
-              <Link to="/" aria-label="Axoora home">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                aria-label="Scroll to top"
+                className="bg-transparent border-0 p-0 cursor-pointer"
+              >
                 <img
                   className="h-[30px] w-auto shrink-0 select-none"
                   alt="axoora logo"
                   src="/logo-white.svg"
                 />
-              </Link>
+              </button>
             </div>
             
             <ul className="hidden flex-1 items-center justify-center gap-8 lg:gap-10 lg:flex">

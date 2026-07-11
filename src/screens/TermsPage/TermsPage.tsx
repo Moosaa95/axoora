@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X, Shield, Lock, FileText, CheckCircle } from "lucide-react";
 import { Button } from "../../components/ui/button";
 
@@ -7,6 +7,7 @@ const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
 export const TermsPage = (): JSX.Element => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <main className="w-full bg-[#f9fafc] min-h-screen">
@@ -20,9 +21,14 @@ export const TermsPage = (): JSX.Element => {
           <header className="w-full">
             <nav className="flex h-[68px] w-full items-center justify-between gap-6 rounded-full bg-[#020F2E] pl-8 pr-3 shadow-xl max-w-[1200px] mx-auto border border-white/5">
               <div className="flex items-center">
-                <Link to="/">
+                <button
+                  type="button"
+                  onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+                  aria-label="Axoora home"
+                  className="bg-transparent border-0 p-0 cursor-pointer"
+                >
                   <img className="h-[30px] w-auto shrink-0 select-none" alt="axoora logo" src="/logo-white.svg" />
-                </Link>
+                </button>
               </div>
               <ul className="hidden flex-1 items-center justify-center gap-8 lg:gap-10 lg:flex">
                 {navItems.map((item) => (
@@ -277,7 +283,14 @@ export const TermsPage = (): JSX.Element => {
             </ul>
           </nav>
           <div className="mt-[45px] flex w-full justify-center">
-            <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            <button
+              type="button"
+              onClick={() => { navigate("/"); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); }}
+              aria-label="Axoora home"
+              className="bg-transparent border-0 p-0 cursor-pointer"
+            >
+              <img className="h-[120px] w-auto object-contain md:h-[150px]" alt="axoora logo" src="/logo-black.svg" />
+            </button>
           </div>
           <div className="mt-[129px] w-full">
             <div className="h-0.5 w-full bg-[#e5e5e5]" />
