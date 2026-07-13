@@ -23,7 +23,7 @@ const steps = [
     number: "2",
     title: "KYC Verification",
     description:
-      "Complete your verification and get you account ready in less than a minute.",
+      "Complete your verification and get your account ready in less than a minute.",
     backgroundClass: "bg-[#f2f2f2]",
     contentWidthClass: "max-w-[214px]",
   },

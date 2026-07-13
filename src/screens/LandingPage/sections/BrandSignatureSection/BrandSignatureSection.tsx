@@ -65,7 +65,7 @@ export const BrandSignatureSection = (): JSX.Element => {
               className="h-4 w-4 rounded-lg bg-text-sec"
             />
             <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
-              All right reserved
+              All rights reserved
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
