@@ -1195,14 +1195,14 @@ export const PrivacyPolicyPage = (): JSX.Element => {
           <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex flex-wrap items-center gap-4">
               <p className="[font-family:'Manrope',Helvetica] whitespace-nowrap text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary">
-                AXXORA AI 2026
+                AXOORA AI 2026
               </p>
               <span
                 aria-hidden="true"
                 className="h-4 w-4 rounded-lg bg-text-sec"
               />
               <p className="[font-family:'Manrope',Helvetica] whitespace-nowrap text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary">
-                All right reserved
+                All rights reserved
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-6">
