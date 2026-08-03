@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
+import { getStoreUrl } from "../../../../lib/links";
 
 const steps = [
   {
@@ -58,15 +59,17 @@ export const MoneyEmpowermentSection = (): JSX.Element => {
               </p>
             </header>
             <Button
-              type="button"
+              asChild
               className="mt-1 inline-flex h-[34px] items-center justify-center gap-1.5 rounded-full bg-[#0d95fe] px-4 py-2 shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0">
-              <span className="text-[12px] [font-family:'Manrope',Helvetica] font-bold leading-none tracking-[0] text-[#f2fafe]">
-                Try now
-              </span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 stroke-[2.8] text-white"
-                aria-hidden="true"
-              />
+              <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer">
+                <span className="text-[12px] [font-family:'Manrope',Helvetica] font-bold leading-none tracking-[0] text-[#f2fafe]">
+                  Try now
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 stroke-[2.8] text-white"
+                  aria-hidden="true"
+                />
+              </a>
             </Button>
           </div>
           <div className="relative z-10 flex justify-center lg:justify-end">

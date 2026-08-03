@@ -70,11 +70,11 @@ export const LandingPage = (): JSX.Element => {
           <div className="mx-auto max-w-[1240px] px-4">
             <Card className="border-0 bg-transparent shadow-none">
               <CardContent className="p-0">
-                <ul className="grid grid-cols-2 md:flex md:flex-row md:flex-wrap items-center justify-center gap-x-3 md:gap-x-12 lg:gap-x-16 gap-y-3 md:gap-y-4">
+                <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-12 md:gap-y-4 lg:gap-x-16">
                   {featureHighlights.map((item) => (
                     <li
                       key={item.title}
-                      className="flex items-center gap-2 md:gap-3 transition-transform duration-300 hover:scale-[1.02]"
+                      className="flex items-center justify-center gap-2 transition-transform duration-300 hover:scale-[1.02] md:gap-3"
                     >
                       <div className="flex items-center justify-center h-[40px] w-[40px] md:h-[44px] md:w-[44px] rounded-xl bg-white/15 border border-white/20 shadow-md backdrop-blur-md shrink-0">
                         {item.icon}
