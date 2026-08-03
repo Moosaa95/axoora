@@ -4,7 +4,7 @@ export const PLAY_STORE_URL =
 /** Update when the iOS App Store listing is available. */
 export const APP_STORE_URL = "https://testflight.apple.com/join/GJ4CJBpM";
 
-export const WHATSAPP_URL = "https://wa.me/message/KRXX7MXGFLJEL1";
+export const WHATSAPP_URL = "https://wa.me/qr/HDRXAKW2HSDPM1";
 
 export const SUPPORT_EMAIL = "mailto:support@axoora.ai";
 
