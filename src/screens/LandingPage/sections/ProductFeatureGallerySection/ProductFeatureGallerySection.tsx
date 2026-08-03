@@ -115,7 +115,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
   return (
     <section className="w-full overflow-hidden rounded-t-[48px] bg-[#f3f3f5] md:rounded-t-[72px] lg:rounded-t-[100px]">
       <header className="relative overflow-hidden bg-[#020f2e]">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 py-16 sm:px-8 md:py-20 lg:flex-row lg:items-center lg:justify-between lg:px-[84px] lg:py-[110px]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 py-16 sm:px-6 md:px-8 md:py-20 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-[110px] xl:px-[84px]">
           <div className="relative z-10 flex max-w-[485px] flex-col items-start gap-5">
             <h2 className="mt-[-1.00px] [font-family:'Manrope',Helvetica] text-[30px] font-bold leading-[38px] tracking-[-0.9px] text-white sm:text-[36px] sm:leading-[44px] lg:text-[40px] lg:leading-[50px] lg:tracking-[-1.20px]">
               Do More With Your Money
@@ -125,14 +125,14 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
               AI helps you stay in control of your money.
             </p>
           </div>
-          <div className="relative z-10 flex items-center justify-start lg:justify-end gap-3 sm:gap-4">
+          <div className="relative z-10 flex flex-wrap items-center justify-start gap-3 sm:gap-4 lg:justify-end">
             {APP_STORE_URL.startsWith("/") ? (
               <Link
                 to={APP_STORE_URL}
                 className="transition-transform hover:scale-[1.03] active:scale-95"
               >
                 <img
-                  className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
+                  className="h-[56px] w-auto object-contain sm:h-[68px] lg:h-[76px]"
                   alt="Download on the App Store"
                   src="/appstore.png"
                 />
@@ -145,7 +145,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
                 className="transition-transform hover:scale-[1.03] active:scale-95"
               >
                 <img
-                  className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
+                  className="h-[56px] w-auto object-contain sm:h-[68px] lg:h-[76px]"
                   alt="Download on the App Store"
                   src="/appstore.png"
                 />
@@ -158,7 +158,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
               className="transition-transform hover:scale-[1.03] active:scale-95"
             >
               <img
-                className="h-[56px] sm:h-[68px] lg:h-[76px] w-auto object-contain"
+                className="h-[56px] w-auto object-contain sm:h-[68px] lg:h-[76px]"
                 alt="Get it on Google Play"
                 src="/playstore.png"
               />
@@ -167,7 +167,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
         </div>
         <div className="pointer-events-none absolute right-[8%] top-[-194px] h-[485px] w-[485px] rounded-full bg-[#0d95fe] opacity-30 blur-[125px]" />
       </header>
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-3 py-6 sm:px-6 sm:gap-8 md:gap-10 md:px-8 md:py-10 lg:gap-[100px] lg:px-[119px] lg:py-[100px]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-3 py-6 sm:gap-8 sm:px-6 md:gap-10 md:px-8 md:py-10 lg:gap-[100px] lg:px-12 lg:py-[100px] xl:px-[119px]">
         {featureCards.map((card, index) => (
           <Card
             key={`${card.eyebrow}-${index}`}

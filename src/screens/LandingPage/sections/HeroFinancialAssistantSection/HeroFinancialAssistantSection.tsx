@@ -41,7 +41,7 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-4 sm:px-6 lg:px-12">
         {/* Top Navbar Capsule */}
         <header className="w-full mb-12 sm:mb-16 lg:mb-20">
-          <nav className="flex h-[68px] w-full items-center justify-between gap-6 rounded-full bg-[#020F2E] pl-8 pr-3 shadow-xl max-w-[1200px] mx-auto border border-white/5">
+          <nav className="mx-auto flex h-[68px] w-full max-w-[1200px] items-center justify-between gap-2 rounded-full border border-white/5 bg-[#020F2E] pl-5 pr-3 shadow-xl sm:gap-6 sm:pl-8">
             <div className="flex items-center">
               <button
                 type="button"

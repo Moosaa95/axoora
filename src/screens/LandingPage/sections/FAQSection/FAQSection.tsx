@@ -34,7 +34,7 @@ const payCircleMembers = [
 export const FAQSection = (): JSX.Element => {
   return (
     <section className="relative w-full bg-white py-[92px]">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 sm:px-6 lg:px-[120px] overflow-hidden">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center overflow-hidden px-4 sm:px-6 md:px-8 lg:px-12 xl:px-[120px]">
         <div className="inline-flex items-center justify-center rounded-[50px] bg-[#fafafc] px-[31px] py-3.5">
           <span className="[font-family:'Satoshi-Bold',Helvetica] text-center text-sm font-bold leading-[14.4px] tracking-[-0.42px] text-text-primary">
             Why Choose Us
@@ -87,7 +87,7 @@ export const FAQSection = (): JSX.Element => {
                   {["CBN Licensed", "256-bit Encrypted"].map((badge) => (
                     <div
                       key={badge}
-                      className="flex h-[54px] w-[272px] items-center justify-center border-[0.55px] border-solid border-[#e8f1ff] bg-[#ebf3f9] px-[13.19px] py-[7.69px] shadow-[0px_0.55px_1.1px_#0000000d]"
+                      className="flex h-[54px] w-full max-w-[272px] items-center justify-center border-[0.55px] border-solid border-[#e8f1ff] bg-[#ebf3f9] px-[13.19px] py-[7.69px] shadow-[0px_0.55px_1.1px_#0000000d]"
                     >
                       <span className="[font-family:'Manrope',Helvetica] text-sm font-medium leading-[21px] tracking-[0] text-[#0f0f0f]">
                         {badge}

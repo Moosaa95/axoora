@@ -1,4 +1,5 @@
 import { Card, CardContent } from "../../../../components/ui/card";
+import { getStoreUrl } from "../../../../lib/links";
 
 const steps = [
   {
@@ -6,7 +7,7 @@ const steps = [
     title: "Download the App",
     description: (
       <>
-        Tap <strong className="text-[#0D95FE]">"Try It Now"</strong> and grab
+        Tap <a href={getStoreUrl()} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0D95FE] hover:underline">"Try It Now"</a> and grab
         the Axoora app from the App Store or Google Play.
       </>
     ),
