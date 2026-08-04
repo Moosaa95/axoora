@@ -323,7 +323,7 @@ export const AboutPage = (): JSX.Element => {
           {/* Hero Image Card */}
           <div className="w-full max-w-[960px] rounded-[28px] overflow-hidden shadow-2xl">
             <img
-              src="/aboutimage.png"
+              src="/Axxora_image.jpg"
               alt="About AXOORA AI"
               className="w-full h-[200px] sm:h-[280px] md:h-[340px] lg:h-[380px] w-full object-cover object-center"
             />
@@ -415,7 +415,7 @@ export const AboutPage = (): JSX.Element => {
             <div className="absolute h-[340px] w-[340px] sm:h-[400px] sm:w-[400px] rounded-full bg-[#0d95fe] opacity-10 blur-[80px]" />
             <div className="relative h-[300px] w-[300px] sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px] rounded-full overflow-hidden border-[6px] border-white shadow-2xl">
               <img
-                src="/aboutimage.png"
+                src="/Axxora_image.jpg"
                 alt="Our Culture"
                 className="w-full h-full object-cover"
               />
