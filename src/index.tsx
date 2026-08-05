@@ -7,6 +7,7 @@ import { ContactPage } from "./screens/ContactPage/ContactPage";
 import { PrivacyPolicyPage } from "./screens/PrivacyPolicyPage/PrivacyPolicyPage";
 import { TermsPage } from "./screens/TermsPage/TermsPage";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { CookieConsent } from "./components/CookieConsent";
 
 createRoot(document.getElementById("app") as HTMLElement).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById("app") as HTMLElement).render(
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
       </Routes>
+      <CookieConsent />
     </BrowserRouter>
   </StrictMode>,
 );

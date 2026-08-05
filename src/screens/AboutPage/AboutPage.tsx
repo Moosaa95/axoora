@@ -22,6 +22,7 @@ import {
   socialLinks,
 } from '../../lib/links';
 import { BrandSignatureSection } from '../LandingPage/sections/BrandSignatureSection';
+import { Seo } from '../../components/Seo';
 
 const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
@@ -162,6 +163,11 @@ export const AboutPage = (): JSX.Element => {
 
   return (
     <main className="w-full bg-white">
+      <Seo
+        title="About Axoora — Our Mission, Team & Story"
+        description="Learn how Axoora is building an AI-powered financial assistant that helps people in Nigeria send money, save, pay bills, and grow with confidence."
+        path="/about"
+      />
       {/* ── NAVBAR ─────────────────────────────── */}
       <section className="relative w-full overflow-hidden bg-[#f9fafc] py-6 sm:py-8 lg:py-10">
         <div

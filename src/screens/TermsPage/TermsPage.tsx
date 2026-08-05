@@ -16,6 +16,7 @@ import {
 import { Button } from '../../components/ui/button';
 import { getStoreUrl, socialLinks } from '../../lib/links';
 import { BrandSignatureSection } from '../LandingPage/sections/BrandSignatureSection';
+import { Seo } from '../../components/Seo';
 
 const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
@@ -25,6 +26,11 @@ export const TermsPage = (): JSX.Element => {
 
   return (
     <main className="w-full bg-[#f9fafc] min-h-screen">
+      <Seo
+        title="Terms of Service — Axoora"
+        description="Review the terms and conditions governing your use of the Axoora app and services, including transfers, bill payments, savings, Pay Circles, and eSIM."
+        path="/terms"
+      />
       {/* ── NAVBAR ─────────────────────────────── */}
       <section className="relative w-full overflow-hidden bg-[#f9fafc] py-6 sm:py-8 lg:py-10">
         <div

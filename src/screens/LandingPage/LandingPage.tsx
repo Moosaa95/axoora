@@ -58,7 +58,7 @@ const featureHighlights = [
     ),
   },
   {
-    title: "Ajo Thrift Circles",
+    title: "Pay Circle",
     link: "#interactive-playground",
     icon: (
       <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -70,7 +70,7 @@ const featureHighlights = [
     ),
   },
   {
-    title: "Smart Savings",
+    title: "Saving Space",
     link: "#interactive-playground",
     icon: (
       <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -94,10 +94,16 @@ const featureHighlights = [
 ];
 
 import { OnboardingStepsSection } from "./sections/OnboardingStepsSection";
+import { Seo } from "../../components/Seo";
 
 export const LandingPage = (): JSX.Element => {
   return (
     <main className="w-full bg-white">
+      <Seo
+        title="Axoora — AI-powered Financial Assistant | Send money, pay bills & save"
+        description="Send money, pay bills and save. Manage your money with AXOORA AI — an intelligent financial assistant for seamless transfers, bill payments, savings, and eSIM connectivity."
+        path="/"
+      />
       <div className="flex w-full flex-col overflow-hidden bg-white">
         <section aria-label="Hero financial assistant section">
           <HeroFinancialAssistantSection />

@@ -1,6 +1,5 @@
 import { Briefcase, PieChart, Users, Wallet } from "lucide-react";
 import { Card, CardContent } from "../../../../components/ui/card";
-import { FINANCE_EMAIL } from "../../../../lib/links";
 
 const businessHighlights = [
   {
@@ -68,7 +67,7 @@ export const AxooraBusinessSection = (): JSX.Element => {
         </div>
 
         <a
-          href={`mailto:${FINANCE_EMAIL}?subject=${encodeURIComponent(
+          href={`mailto:contact@fortegcc.com?subject=${encodeURIComponent(
             "Notify me when AXOORA Business launches",
           )}`}
           className="mt-10 inline-flex h-[48px] items-center justify-center rounded-full bg-[#0D95FE] px-8 [font-family:'Manrope',Helvetica] text-[15px] font-bold text-white shadow-[0px_0.99px_1.98px_#0000000d] transition-all hover:bg-[#0D95FE]/90"

@@ -70,11 +70,28 @@ const faqItems = [
   },
 ];
 
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
 export const MoneyManagementCTASection = (): JSX.Element => {
   return (
     <section
       id="faq"
       className="relative w-full scroll-mt-28 overflow-hidden bg-[#dff0ff]/90 px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+      />
       <div className="pointer-events-none absolute right-[-34px] top-[-9px] h-[163px] w-[145px] rotate-90 rounded-[11.24px_11.24px_562.07px_11.24px] bg-black" />
       <div className="mx-auto flex w-full max-w-[1000px] flex-col items-center">
         <Button

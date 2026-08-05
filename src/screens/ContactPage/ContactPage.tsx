@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { Button } from "../../components/ui/button";
 import { SocialIcon } from "../../components/SocialIcon";
+import { Seo } from "../../components/Seo";
 import { socialLinks, getStoreUrl, WHATSAPP_URL } from "../../lib/links";
 import { BrandSignatureSection } from "../LandingPage/sections/BrandSignatureSection";
 
@@ -79,6 +80,11 @@ export const ContactPage = (): JSX.Element => {
 
   return (
     <main className="w-full bg-[#f9fafc] min-h-screen">
+      <Seo
+        title="Contact Axoora — Get In Touch With Our Team"
+        description="Reach the Axoora team via WhatsApp, email, or our contact form. We're here to help with support, business enquiries, and feedback."
+        path="/contact"
+      />
       {/* ── NAVBAR ─────────────────────────────── */}
       <section className="relative w-full overflow-hidden bg-[#f9fafc] py-6 sm:py-8 lg:py-10">
         <div

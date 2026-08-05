@@ -366,7 +366,7 @@ export const InteractivePlayground = (): JSX.Element => {
               }`}
             >
               <Users className="w-4 h-4" />
-              <span>Ajo Thrift Circles</span>
+              <span>Pay Circle</span>
             </button>
             <button
               onClick={() => setActiveTab("savings")}
@@ -377,7 +377,7 @@ export const InteractivePlayground = (): JSX.Element => {
               }`}
             >
               <TrendingUp className="w-4 h-4" />
-              <span>Savings Spaces</span>
+              <span>Saving Space</span>
             </button>
             <button
               onClick={() => setActiveTab("esim")}

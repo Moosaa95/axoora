@@ -344,7 +344,7 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
         </div>
 
         {/* Visual Mockup Area with HTML and CSS animated overlays */}
-        <div className="relative mx-auto mt-6 w-full max-w-[886px] aspect-[886/489] max-sm:aspect-[886/550] select-none">
+        <div className="relative mx-auto mt-6 mb-10 sm:mb-0 w-full max-w-[886px] aspect-[886/489] max-sm:aspect-[886/550] select-none">
           
           {/* Base Phone Wrapper Container */}
           <div className="absolute left-1/2 bottom-0 w-[43.23%] aspect-[383/489] -translate-x-1/2 z-10">
@@ -460,8 +460,8 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
           </div>
 
           {/* Left Floating Card 2: Income Card */}
-          <div className="absolute left-[5.3%] bottom-[11.1%] sm:bottom-[12.4%] z-20 -rotate-6 animate-float-medium">
-            <div className="bg-white border border-[#E9E9EB] shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-xl sm:rounded-[20px] p-2.5 sm:p-4 flex flex-col gap-1 min-w-[110px] sm:min-w-[170px] select-none">
+          <div className="absolute left-[6%] bottom-[11.1%] sm:bottom-[12.4%] z-20 -rotate-6 animate-float-medium">
+            <div className="bg-white border border-[#E9E9EB] shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-xl sm:rounded-[20px] p-2 sm:p-4 flex flex-col gap-1 min-w-[92px] sm:min-w-[170px] select-none">
               <div className="text-[7px] sm:text-[10px] font-bold uppercase tracking-wider text-[#5B5B5B]">Total Income</div>
               <div className="text-xs sm:text-xl font-extrabold text-[#0F0F0F] leading-none">₦234.98K</div>
               <div className="flex items-center gap-0.5 text-[8px] sm:text-[10px] font-bold text-[#0D95FE] mt-0.5 leading-none">
@@ -472,8 +472,8 @@ export const HeroFinancialAssistantSection = (): JSX.Element => {
           </div>
 
           {/* Right Floating Card 3: Income Card */}
-          <div className="absolute right-[2.6%] bottom-[35.6%] sm:bottom-[40.1%] z-20 animate-float-slower">
-            <div className="bg-white border border-[#E9E9EB] shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-xl sm:rounded-[20px] p-2.5 sm:p-4 flex flex-col gap-1 min-w-[110px] sm:min-w-[160px] select-none">
+          <div className="absolute right-[4%] bottom-[35.6%] sm:bottom-[40.1%] z-20 animate-float-slower">
+            <div className="bg-white border border-[#E9E9EB] shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-xl sm:rounded-[20px] p-2 sm:p-4 flex flex-col gap-1 min-w-[92px] sm:min-w-[160px] select-none">
               <div className="text-[7px] sm:text-[10px] font-bold uppercase tracking-wider text-[#5B5B5B]">Total Income</div>
               <div className="text-xs sm:text-xl font-extrabold text-[#0F0F0F] leading-none">₦567.34K</div>
             </div>
