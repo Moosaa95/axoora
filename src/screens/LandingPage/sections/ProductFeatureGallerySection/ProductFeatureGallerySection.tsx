@@ -2,13 +2,17 @@ import { Link } from "react-router-dom";
 import { Button } from "../../../../components/ui/button";
 import { Card, CardContent } from "../../../../components/ui/card";
 import { ArrowUpRight } from "lucide-react";
-import { APP_STORE_URL, PLAY_STORE_URL } from "../../../../lib/links";
+import { APP_STORE_URL, PLAY_STORE_URL, getStoreUrl } from "../../../../lib/links";
+
+
+
+
 const featureCards = [
   {
-    eyebrow: "TRANSFER",
+    eyebrow: "AI ASSISTANT",
     title: "Chat with AXOORA AI to send, save and pay bills with ease",
     description:
-      "Transfer safely and instantly — to a friend, a vendor, or any bank account.",
+      "Interact with your money conversationally. Ask Axoora AI to make transfers, track savings, pay bills, or activate eSIMs instantly through chat.",
     background: "bg-[#f2e7f6]",
     accentFrame: "/chat-with-axoora-icon.svg",
     image: "/chat-with-axoora-phone.svg",
@@ -56,22 +60,6 @@ const featureCards = [
       "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
   },
   {
-    eyebrow: "INSIGHTS",
-    title: "Keep track of your money",
-    description: "Get summary of your finances right on the app",
-    background: "bg-white",
-    accentFrame: "/insights-icon.svg",
-    image: "/insights-phone.svg",
-    hideHardwareFrame: true,
-    reverse: true,
-    phoneWrapperClass:
-      "relative flex min-h-[320px] items-end justify-center lg:min-h-[420px] -mb-8 sm:-mb-10 lg:-mb-[60px]",
-    phoneFrameClass:
-      "relative flex items-end justify-center w-full lg:w-auto h-full",
-    phoneImageClass:
-      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
-  },
-  {
     eyebrow: "AXOORA eSIM",
     title: "AXOORA eSIM - Instant Data. Global Reach. Zero Stress.",
     description:
@@ -80,7 +68,7 @@ const featureCards = [
     accentFrame: "/esim-icon.svg",
     image: "/esim-phone.svg",
     hideHardwareFrame: true,
-    reverse: false,
+    reverse: true,
     phoneWrapperClass:
       "relative flex min-h-[320px] items-end justify-center lg:min-h-[420px] -mb-8 sm:-mb-10 lg:-mb-[60px]",
     phoneFrameClass:
@@ -90,10 +78,26 @@ const featureCards = [
     wideText: true,
   },
   {
+    eyebrow: "INSIGHTS",
+    title: "Keep track of your money",
+    description: "Get summary of your finances right on the app",
+    background: "bg-white",
+    accentFrame: "/insights-icon.svg",
+    image: "/insights-phone.svg",
+    hideHardwareFrame: true,
+    reverse: false,
+    phoneWrapperClass:
+      "relative flex min-h-[320px] items-end justify-center lg:min-h-[420px] -mb-8 sm:-mb-10 lg:-mb-[60px]",
+    phoneFrameClass:
+      "relative flex items-end justify-center w-full lg:w-auto h-full",
+    phoneImageClass:
+      "w-[220px] sm:w-[280px] lg:w-[349px] h-auto object-contain object-bottom",
+  },
+  {
     eyebrow: "REFERRALS",
-    title: "Invite Friends & Earn Rewards",
+    title: "Invite Friends & Earn Rewards For Life",
     description:
-      "Share the AXOORA experience with your friends and family. Earn rewards for every successful referral and help our community grow.",
+      "Share your referral code with friends and family, and earn a bonus every single time they make a transfer — not just once, but for as long as they keep using AXOORA. The more they transact, the more you earn.",
     background: "bg-[#e9f4f9]",
     accentFrame: "/referrals-icon.svg",
     image: "/referrals-phone.svg",
@@ -113,7 +117,7 @@ const featureCards = [
 
 export const ProductFeatureGallerySection = (): JSX.Element => {
   return (
-    <section className="w-full overflow-hidden rounded-t-[48px] bg-[#f3f3f5] md:rounded-t-[72px] lg:rounded-t-[100px]">
+    <section id="product-features" className="w-full overflow-hidden rounded-t-[48px] bg-[#f3f3f5] md:rounded-t-[72px] lg:rounded-t-[100px]">
       <header className="relative overflow-hidden bg-[#020f2e]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 py-16 sm:px-6 md:px-8 md:py-20 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-[110px] xl:px-[84px]">
           <div className="relative z-10 flex max-w-[485px] flex-col items-start gap-5">
@@ -167,7 +171,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
         </div>
         <div className="pointer-events-none absolute right-[8%] top-[-194px] h-[485px] w-[485px] rounded-full bg-[#0d95fe] opacity-30 blur-[125px]" />
       </header>
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-3 py-6 sm:gap-8 sm:px-6 md:gap-10 md:px-8 md:py-10 lg:gap-[100px] lg:px-12 lg:py-[100px] xl:px-[119px]">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-3 py-6 sm:gap-8 sm:px-6 md:gap-10 md:px-8 md:py-10 lg:gap-[100px] lg:px-12 lg:py-[100px] xl:px-[119px]">
         {featureCards.map((card, index) => (
           <Card
             key={`${card.eyebrow}-${index}`}
@@ -234,7 +238,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
                       className="h-[44px] sm:h-[48px] rounded-[100px] bg-[#0d95fe] px-6 py-[13.89px] shadow-[0px_0.99px_1.98px_#0000000d] hover:bg-[#0d95fe]/90 border-0 flex items-center justify-center gap-[7.94px]"
                     >
                       <a
-                        href={PLAY_STORE_URL}
+                        href={getStoreUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -245,6 +249,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
                       </a>
                     </Button>
                   </div>
+
                   <div
                     className={`${card.phoneWrapperClass} ${
                       card.reverse ? "lg:order-1" : "lg:order-2"
@@ -263,7 +268,7 @@ export const ProductFeatureGallerySection = (): JSX.Element => {
                         alt="Image"
                         src={card.image}
                       />
-                      {card.overlay}
+                      {(card as any).overlay}
                     </div>
                   </div>
                 </div>

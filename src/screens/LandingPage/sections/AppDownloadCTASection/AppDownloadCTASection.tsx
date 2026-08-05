@@ -79,7 +79,7 @@ export const AppDownloadCTASection = (): JSX.Element => {
               <h2 className="max-w-[574px] [font-family:'Satoshi-Bold',Helvetica] text-2xl font-bold tracking-[0] text-white sm:text-3xl md:text-4xl lg:text-5xl lg:leading-[59.5px]">
                 {ctaContent.title}
               </h2>
-              <p className="w-full max-w-72 [font-family:'Inter',Helvetica] text-base font-normal tracking-[0] text-[#ffffffcc]">
+              <p className="w-full max-w-72 [font-family:'Manrope',Helvetica] text-base font-normal tracking-[0] text-[#ffffffcc]">
                 {ctaContent.description}
               </p>
             </header>

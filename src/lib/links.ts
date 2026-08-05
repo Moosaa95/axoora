@@ -8,6 +8,8 @@ export const WHATSAPP_URL = "https://wa.me/qr/HDRXAKW2HSDPM1";
 
 export const SUPPORT_EMAIL = "mailto:support@axoora.ai";
 
+export const FINANCE_EMAIL = "Finance@axoora.ai";
+
 export const INSTAGRAM_URL =
   "https://www.instagram.com/axoora_ai?igsh=MXduOXcxOXY3bjZ1dA==";
 
@@ -33,7 +35,12 @@ export const socialLinks = [
 export function getStoreUrl(): string {
   if (typeof navigator === "undefined") return PLAY_STORE_URL;
   const ua = navigator.userAgent || "";
-  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+  const platform = navigator.platform || "";
+  
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isMac = /Macintosh|MacIntel|MacPPC|Mac68K/.test(platform) || /Mac OS X/.test(ua);
+  
+  if (isIOS || isMac) {
     return APP_STORE_URL;
   }
   return PLAY_STORE_URL;

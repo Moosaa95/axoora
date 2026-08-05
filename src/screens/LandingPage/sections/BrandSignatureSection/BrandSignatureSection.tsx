@@ -1,9 +1,22 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Separator } from "../../../../components/ui/separator";
 import { ArrowUpRight } from "lucide-react";
 import { socialLinks } from "../../../../lib/links";
+import { SocialIcon } from "../../../../components/SocialIcon";
 
 export const BrandSignatureSection = (): JSX.Element => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isSubpage = location.pathname !== "/";
+
+  const handleLogoClick = () => {
+    if (isSubpage) {
+      navigate("/");
+      setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
   return (
     <footer className="relative w-full bg-white">
       <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[80px] md:px-8 md:pt-[163px] lg:px-12 xl:px-[120px]">
@@ -14,24 +27,26 @@ export const BrandSignatureSection = (): JSX.Element => {
                 {link.href.startsWith("/") ? (
                   <Link
                     to={link.href}
-                    className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                    className="inline-flex h-auto items-center gap-2.5 p-0 text-text-sec transition-colors hover:text-text-primary"
                   >
+                    <SocialIcon label={link.label} className="h-6 w-6 text-current" />
                     <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
                       {link.label}
                     </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 stroke-[2.5]" />
                   </Link>
                 ) : (
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary"
+                    className="inline-flex h-auto items-center gap-2.5 p-0 text-text-sec transition-colors hover:text-text-primary"
                   >
+                    <SocialIcon label={link.label} className="h-6 w-6 text-current" />
                     <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
                       {link.label}
                     </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 stroke-[2.5]" />
                   </a>
                 )}
               </li>
@@ -41,8 +56,8 @@ export const BrandSignatureSection = (): JSX.Element => {
         <div className="mt-[45px] flex w-full justify-center">
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Scroll to top"
+            onClick={handleLogoClick}
+            aria-label={isSubpage ? "Axoora home" : "Scroll to top"}
             className="bg-transparent border-0 p-0 cursor-pointer"
           >
             <img

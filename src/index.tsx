@@ -6,10 +6,12 @@ import { AboutPage } from "./screens/AboutPage/AboutPage";
 import { ContactPage } from "./screens/ContactPage/ContactPage";
 import { PrivacyPolicyPage } from "./screens/PrivacyPolicyPage/PrivacyPolicyPage";
 import { TermsPage } from "./screens/TermsPage/TermsPage";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 createRoot(document.getElementById("app") as HTMLElement).render(
   <StrictMode>
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/about" element={<AboutPage />} />

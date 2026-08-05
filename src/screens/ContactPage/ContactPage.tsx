@@ -1,10 +1,12 @@
 import { useState } from "react";
 
-import { ArrowUpRight, Clock, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Menu, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { Button } from "../../components/ui/button";
-import { socialLinks, getStoreUrl } from "../../lib/links";
+import { SocialIcon } from "../../components/SocialIcon";
+import { socialLinks, getStoreUrl, WHATSAPP_URL } from "../../lib/links";
+import { BrandSignatureSection } from "../LandingPage/sections/BrandSignatureSection";
 
 const navItems = ["How It Works", "About", "FAQ", "Contact Us"];
 
@@ -36,7 +38,7 @@ export const ContactPage = (): JSX.Element => {
           },
           body: JSON.stringify({
             from: formData.email,
-            to: import.meta.env.VITE_SENDCORE_TO_EMAIL,
+            to: import.meta.env.VITE_SENDCORE_TO_EMAIL || "support@axoora.ai",
             subject: `New Contact from ${formData.name}`,
             replyTo: formData.email,
             html: `
@@ -339,24 +341,29 @@ export const ContactPage = (): JSX.Element => {
       <section className="w-full bg-[#f9fafc] pb-24 sm:pb-28 lg:pb-36">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-12">
           <div className="bg-white rounded-[28px] shadow-xl border border-[#e5e7eb]/40 p-10 sm:p-12 md:p-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 items-start">
-              {/* Call & WhatsApp */}
-              <div className="flex flex-col items-center text-center gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 items-start">
+              {/* WhatsApp */}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center text-center gap-4 transition-transform hover:scale-[1.03]"
+              >
                 <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[14px] bg-[#e8f4ff] text-[#0d95fe]">
-                  <Phone className="w-5 h-5 stroke-[2.2]" />
+                  <SocialIcon label="WhatsApp" className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-base font-bold text-[#0F0F0F] font-sans">
-                    Call & WhatsApp
+                    WhatsApp
                   </h3>
-                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">
-                    +234 813 807 6729
+                  <p className="text-sm font-semibold text-[#0d95fe] font-sans">
+                    Chat with us
                   </p>
                 </div>
-              </div>
+              </a>
 
               {/* Working Hours */}
-              <div className="flex flex-col items-center text-center gap-4 border-y border-gray-100 py-8 md:border-y-0 md:py-0 md:border-x md:border-gray-100">
+              <div className="flex flex-col items-center text-center gap-4 border-y border-gray-100 py-8 sm:border-y-0 sm:py-0 sm:border-x sm:border-gray-100">
                 <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[14px] bg-[#e8f4ff] text-[#0d95fe]">
                   <Clock className="w-5 h-5 stroke-[2.2]" />
                 </div>
@@ -377,10 +384,25 @@ export const ContactPage = (): JSX.Element => {
                 </div>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-base font-bold text-[#0F0F0F] font-sans">
-                    Write to us
+                    Email us
                   </h3>
                   <p className="text-sm font-semibold text-[#0d95fe] hover:underline font-sans">
                     <a href="mailto:support@axoora.ai">support@axoora.ai</a>
+                  </p>
+                </div>
+              </div>
+
+              {/* Business Address */}
+              <div className="flex flex-col items-center text-center gap-4 border-y border-gray-100 py-8 sm:border-y-0 sm:py-0 sm:border-x sm:border-gray-100 lg:border-y-0 lg:py-0 lg:border-x lg:border-gray-100">
+                <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[14px] bg-[#e8f4ff] text-[#0d95fe]">
+                  <MapPin className="w-5 h-5 stroke-[2.2]" />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-base font-bold text-[#0F0F0F] font-sans">
+                    Business Address
+                  </h3>
+                  <p className="text-sm font-semibold text-[#5b5b5b] font-sans">
+                    Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja
                   </p>
                 </div>
               </div>
@@ -390,91 +412,7 @@ export const ContactPage = (): JSX.Element => {
       </section>
 
       {/* ── FOOTER ─────────────────────────────── */}
-      <footer className="relative w-full bg-white">
-        <div className="mx-auto flex min-h-[614px] w-full max-w-[1440px] flex-col items-center px-6 pb-[101px] pt-[80px] md:pt-[163px] md:px-[120px]">
-          <nav aria-label="Social links" className="w-full">
-            <ul className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 md:gap-x-[57.45px] gap-y-4 md:gap-y-6">
-              {socialLinks.map((link) => (
-                <li key={link.label}>
-                  {link.href.startsWith("/") ? (
-                    <Link
-                      to={link.href}
-                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary">
-                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
-                        {link.label}
-                      </span>
-                      <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
-                    </Link>
-                  ) : (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-auto items-center gap-[17.93px] p-0 text-text-sec transition-colors hover:text-text-primary">
-                      <span className="[font-family:'Manrope',Helvetica] text-center text-[22px] font-medium leading-[33px] tracking-[0] whitespace-nowrap">
-                        {link.label}
-                      </span>
-                      <ArrowUpRight className="h-6 w-6 shrink-0 stroke-[2.5]" />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mt-[45px] flex w-full justify-center">
-            <button
-              type="button"
-              onClick={() => {
-                navigate("/");
-                setTimeout(
-                  () => window.scrollTo({ top: 0, behavior: "smooth" }),
-                  50,
-                );
-              }}
-              aria-label="Axoora home"
-              className="bg-transparent border-0 p-0 cursor-pointer">
-              <img
-                className="h-[120px] w-auto object-contain md:h-[150px]"
-                alt="axoora logo"
-                src="/logo-black.svg"
-              />
-            </button>
-          </div>
-          <div className="mt-[129px] w-full">
-            <div className="h-0.5 w-full bg-text-sec" />
-          </div>
-          <div className="mt-[45px] flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="flex flex-wrap items-center gap-4">
-              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
-                AXOORA AI 2026
-              </p>
-              <span
-                aria-hidden="true"
-                className="h-4 w-4 rounded-lg bg-text-sec"
-              />
-              <p className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary whitespace-nowrap">
-                All rights reserved
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                to="/privacy"
-                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec">
-                Privacy Policy
-              </Link>
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#5b5b5b] opacity-40"
-              />
-              <Link
-                to="/terms"
-                className="[font-family:'Manrope',Helvetica] text-center text-lg font-medium leading-[27px] tracking-[0] text-text-primary hover:underline hover:text-text-sec">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <BrandSignatureSection />
     </main>
   );
 };
