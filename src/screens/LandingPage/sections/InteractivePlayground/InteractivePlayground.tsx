@@ -348,7 +348,7 @@ export const InteractivePlayground = (): JSX.Element => {
           </h2>
           
           <p className="text-base sm:text-lg text-gray-500 font-medium max-w-xl mx-auto">
-            Interact with our simulated Pay Circle cycle, savings interest projection, and quick eSIM global travel activations.
+            Interact with our simulated Pay Circle cycle, savings profit projection, and quick eSIM global travel activations.
           </p>
         </div>
 
@@ -768,7 +768,7 @@ export const InteractivePlayground = (): JSX.Element => {
                       </div>
                     </div>
                     <div className="bg-white/5 rounded-2xl p-4 border border-white/5 col-span-2 sm:col-span-1">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0C91FA] mb-1">Interest Earned (15% P.A.)</div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0C91FA] mb-1">Profit Earned (15% P.A.)</div>
                       <div className="text-lg font-bold text-[#0C91FA]">
                         +₦{Math.round(calculatedInterest).toLocaleString()}
                       </div>
@@ -824,7 +824,7 @@ export const InteractivePlayground = (): JSX.Element => {
                         </div>
                       </div>
                       <div className="text-[10px] text-right text-gray-400">
-                        Interest Bonus:<br />
+                        Profit Bonus:<br />
                         <span className="font-bold text-[#C8E8F7]">+₦{Math.round(calculatedInterest).toLocaleString()}</span>
                       </div>
                     </div>
