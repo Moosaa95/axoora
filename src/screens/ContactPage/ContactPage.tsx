@@ -25,8 +25,17 @@ export const ContactPage = (): JSX.Element => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
     setError("");
+
+    const apiKey = import.meta.env.VITE_SENDCORE_API_KEY;
+    if (!apiKey) {
+      setError(
+        "This form isn't configured yet — VITE_SENDCORE_API_KEY is missing from the deployment environment. Please email us directly at support@axoora.ai.",
+      );
+      return;
+    }
+
+    setIsLoading(true);
 
     try {
       const res = await fetch(
@@ -35,7 +44,7 @@ export const ContactPage = (): JSX.Element => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": import.meta.env.VITE_SENDCORE_API_KEY,
+            "x-api-key": apiKey,
           },
           body: JSON.stringify({
             from: formData.email,

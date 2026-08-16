@@ -44,7 +44,7 @@ const eSIMCountries: CountryPlan[] = [
     name: "United Kingdom",
     code: "GB",
     flag: "🇬🇧",
-    network: "EE UK & Vodafone",
+    network: "Axoora eSIM",
     speed: "5G / 4G LTE",
     plans: [
       { id: "uk-1", size: "1 GB", validity: "7 Days", price: 1800 },
@@ -144,21 +144,19 @@ export const InteractivePlayground = (): JSX.Element => {
   const [ajoPayoutHistory, setAjoPayoutHistory] = useState<string[]>([]);
   const [animationStage, setAnimationStage] = useState<"idle" | "contributing" | "payout" | "completed">("idle");
   
-  // Static names for mapping
-  const participantNames = ["Tunde", "Fatima", "Chioma", "Okon", "You", "Musa", "Zainab", "Kelechi", "Abiodun", "Aisha"];
+  // Static names for mapping (excludes "You", which is inserted below)
+  const participantNames = ["Tunde", "Fatima", "Chioma", "Okon", "Musa", "Zainab", "Kelechi", "Abiodun", "Aisha"];
 
-  // Setup Ajo participants in a circle
+  // Setup Pay Circle participants in a circle — "You" always holds a seat, and
+  // every participant gets a unique, sequential payout month.
   const getParticipants = (): Participant[] => {
+    const youIndex = Math.min(2, groupSize - 1);
     const participants: Participant[] = [];
     for (let i = 0; i < groupSize; i++) {
-      const name = i === 4 ? "You" : participantNames[i < 4 ? i : i];
+      const name = i === youIndex ? "You" : participantNames[i < youIndex ? i : i - 1];
       const initial = name.charAt(0);
       const angle = (i * 360) / groupSize;
-      // Assign unique payout months
-      // Let 'You' (i === 4) get payout in month 3, otherwise dynamic based on index
-      let payoutMonth = i + 1;
-      if (i === 4) payoutMonth = Math.min(3, groupSize);
-      else if (i === 2) payoutMonth = Math.min(5, groupSize);
+      const payoutMonth = i + 1;
       participants.push({ name, initial, angle, payoutMonth });
     }
     return participants;
@@ -350,7 +348,7 @@ export const InteractivePlayground = (): JSX.Element => {
           </h2>
           
           <p className="text-base sm:text-lg text-gray-500 font-medium max-w-xl mx-auto">
-            Interact with our simulated Ajo thrift cycle, savings interest projection, and quick eSIM global travel activations.
+            Interact with our simulated Pay Circle cycle, savings interest projection, and quick eSIM global travel activations.
           </p>
         </div>
 
@@ -409,7 +407,7 @@ export const InteractivePlayground = (): JSX.Element => {
                 <div className="flex flex-col gap-6">
                   <div>
                     <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
-                      Collaborative Savings (Ajo)
+                      Collaborative Savings (Pay Circle)
                     </h3>
                     <p className="text-sm sm:text-base text-gray-300">
                       Axoora automates your traditional thrift groups. Contributors chip in monthly, and one member takes turns receiving the lump-sum pot. Zero stress, full transparency.
@@ -519,7 +517,7 @@ export const InteractivePlayground = (): JSX.Element => {
                 {/* Interactive Circle visual Column */}
                 <div className="flex flex-col items-center justify-center bg-white/5 rounded-[28px] p-6 border border-white/5 relative min-h-[380px] w-full max-w-[450px] mx-auto overflow-hidden">
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-6 absolute top-4">
-                    Thrift Cycle Map (Ajo)
+                    Pay Circle Map
                   </div>
                   
                   {/* Circular SVG Area */}
@@ -811,7 +809,10 @@ export const InteractivePlayground = (): JSX.Element => {
                         <span className="text-white font-bold">₦{savingsTarget.toLocaleString()}</span>
                       </div>
                       <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
-                        <div className="h-full bg-white transition-all duration-500" style={{ width: "70%" }} />
+                        <div
+                          className="h-full bg-white transition-all duration-500"
+                          style={{ width: `${Math.min(100, (savingsTarget / totalSavingsReturn) * 100)}%` }}
+                        />
                       </div>
                     </div>
 

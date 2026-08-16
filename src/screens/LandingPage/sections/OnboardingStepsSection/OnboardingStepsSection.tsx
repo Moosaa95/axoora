@@ -57,17 +57,32 @@ export const OnboardingStepsSection = (): JSX.Element => {
         <div className="relative z-10 grid items-center gap-10 pb-4 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-4 lg:pb-6">
           
           {/* Header Texts */}
-          <div className="relative z-20 flex flex-col items-start gap-2 pt-0 lg:max-w-[420px]">
+          <div className="relative z-20 flex flex-col items-start gap-3 pt-0 lg:max-w-[460px]">
             <div className="inline-flex items-center rounded-full bg-[#c8e8f7] px-4 py-2">
               <span className="whitespace-nowrap text-center [font-family:'Manrope',Helvetica] text-[11px] font-bold uppercase leading-none tracking-[0.14em] text-black">
                 HOW IT WORKS
               </span>
             </div>
-            <header className="flex flex-col gap-2">
-              <h2 className="max-w-[390px] [font-family:'Manrope',Helvetica] text-[26px] font-bold leading-[1.12] tracking-[-0.04em] text-[#0f0f0f] sm:text-[30px] md:text-[34px] lg:text-[36px] lg:leading-[1.12]">
-                Get started in just
-                <br />
-                <span>3 simple steps.</span>
+            <header className="flex flex-col gap-3">
+              <h2 className="max-w-[430px] [font-family:'Manrope',Helvetica] text-[32px] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#0f0f0f] sm:text-[38px] md:text-[42px] lg:text-[46px] lg:leading-[1.05]">
+                Get started in just{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  <span className="relative z-10">3 simple steps.</span>
+                  <svg
+                    className="absolute -bottom-1 sm:-bottom-1.5 left-0 z-0 h-[8px] w-full text-[#0D95FE] sm:h-[10px]"
+                    viewBox="0 0 200 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M2 3C60 9.5 140 9.5 198 3"
+                      stroke="currentColor"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
               </h2>
               <p className="max-w-[360px] [font-family:'Manrope',Helvetica] text-[14px] font-medium leading-[1.65] tracking-[0] text-[#5b5b5b] sm:text-[15px] lg:text-[16px]">
                 No queues, no paperwork. Axoora gets you up and running in under
@@ -79,11 +94,11 @@ export const OnboardingStepsSection = (): JSX.Element => {
           {/* Interactive Smartphone Video Display */}
           <div className="relative z-10 flex justify-center lg:justify-end w-full">
             {/* Soft Glow Ambient Background */}
-            <div className="absolute -inset-4 bg-gradient-to-tr from-[#0D95FE]/20 to-[#C8E8F7]/20 blur-3xl rounded-full opacity-60 pointer-events-none" />
+            <div className="absolute -inset-8 bg-gradient-to-tr from-[#0D95FE]/20 to-[#C8E8F7]/20 blur-3xl rounded-full opacity-60 pointer-events-none" />
 
             {/* Bezel frame of the smartphone wrapper */}
-            <div 
-              className="relative w-[240px] sm:w-[280px] aspect-[9/16] rounded-[30px] bg-[#020F2E] p-1.5 shadow-[0_25px_60px_-15px_rgba(2,15,46,0.35)] border border-white/15 z-10 transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
+            <div
+              className="relative w-[240px] sm:w-[300px] lg:w-[330px] xl:w-[368px] aspect-[9/16] rounded-[30px] bg-[#020F2E] p-1.5 shadow-[0_25px_60px_-15px_rgba(2,15,46,0.35)] border border-white/15 z-10 transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
               onClick={handlePlayPause}
             >
               {/* Speaker & Dynamic island notch */}
