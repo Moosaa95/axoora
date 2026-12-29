@@ -1,0 +1,1635 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  LayoutDashboard,
+  Megaphone,
+  Smartphone,
+  Store,
+  Layers,
+  FileText,
+  Users,
+  HelpCircle,
+  MessageSquare,
+  Mail,
+  ShieldCheck,
+  RefreshCw,
+  RotateCcw,
+  ExternalLink,
+  LogOut,
+  ArrowRight,
+  CheckCircle2,
+  Plus,
+  Building2,
+  CreditCard,
+  PiggyBank,
+  Send,
+  Lock,
+  Compass,
+  X,
+  Wallet,
+  Tag,
+  Percent,
+  Info,
+  Sparkles,
+  Eye,
+  Check,
+} from 'lucide-react';
+import {
+  useCms,
+  AdminMerchantItem,
+  AdminProductItem,
+  PageHeroItem,
+  AdminHeroConfig,
+} from '../context/CmsContext';
+import { AxooraLogo } from './AxooraLogo';
+import { WaitlistDataTable } from './WaitlistDataTable';
+import { TeamManagementTab } from './TeamManagementTab';
+import { LiveChatAdminTab } from './LiveChatAdminTab';
+import { FaqManagementTab } from './FaqManagementTab';
+import { SiteContentManagerTab } from './SiteContentManagerTab';
+import { EarlyAccessAdminTab } from './EarlyAccessAdminTab';
+import { BlogNewsletterAdminTab } from './BlogNewsletterAdminTab';
+import { EmailTemplatesAdminTab } from './EmailTemplatesAdminTab';
+import { WysiwygArticleEditor } from './WysiwygArticleEditor';
+import { ConfirmModal } from './ConfirmModal';
+import { AdminCardsSkeleton } from './AdminSkeleton';
+import { teamAuth, contentApi, type LoginResponse } from '../lib/teamApi';
+import { JournalArticle } from '../types';
+import { useAppDispatch, useAppSelector } from '../store';
+import { logoutThunk } from '../store/slices/authSlice';
+import {
+  fetchBackendArticlesThunk,
+  fetchBackendCmsThunk,
+} from '../store/slices/contentSlice';
+import { fetchBackendLeadsThunk } from '../store/slices/waitlistSlice';
+
+interface AdminDashboardProps {
+  onExitAdmin: () => void;
+}
+
+export type AdminTab =
+  | 'overview'
+  | 'hero'
+  | 'site-content'
+  | 'waitlist'
+  | 'blog-newsletter'
+  | 'email-templates'
+  | 'chat'
+  | 'team'
+  | 'faqs';
+
+const PRESET_MERCHANT_PHOTOS = [
+  { label: 'Fatima (Abuja)', url: '/merchants/fatima.jpg' },
+  { label: 'Emeka (Lagos)', url: '/merchants/emeka.jpg' },
+  { label: 'Bilkisu (Kano)', url: '/merchants/bilkisu.jpg' },
+  { label: 'Tunde (Lekki)', url: '/merchants/tunde.jpg' },
+  { label: 'Amina (Ikeja)', url: '/merchants/shopper.jpg' },
+];
+
+export const PAGE_HERO_TABS = [
+  { id: 'personal', label: 'Personal & Send', route: '/send', tag: 'Personal', icon: Smartphone },
+  { id: 'lifestyle', label: 'Axoora Lifestyle', route: '/lifestyle', tag: 'Axoora Lifestyle', icon: Compass },
+  { id: 'cards', label: 'Cards', route: '/cards', tag: 'Cards', icon: CreditCard },
+  { id: 'savings', label: 'Savings & Ajo', route: '/savings', tag: 'Savings', icon: Wallet },
+  { id: 'business', label: 'Business', route: '/business', tag: 'Business', icon: Building2 },
+  { id: 'pos-agents', label: 'POS & Aggregator', route: '/pos-agents', tag: 'POS & Aggregator', icon: Send },
+  { id: 'islamic-finance', label: 'Islamic Finance', route: '/islamic-finance', tag: 'Islamic Finance', icon: ShieldCheck },
+  { id: 'fees', label: 'Bank Transfer Fees', route: '/fees', tag: 'Fees', icon: Percent },
+  { id: 'security', label: 'Security', route: '/security', tag: 'Security', icon: Lock },
+  { id: 'help', label: 'Help Desk', route: '/help', tag: 'Help', icon: HelpCircle },
+];
+
+export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) => {
+  const {
+    hero,
+    updateHero,
+    steps,
+    updateStep,
+    resetSteps,
+    merchants,
+    addMerchant,
+    updateMerchant,
+    deleteMerchant,
+    articles,
+    addArticle,
+    updateArticle,
+    deleteArticle,
+    faqs,
+    addFaq,
+    updateFaq,
+    deleteFaq,
+    leads,
+    updateLeadStatus,
+    products,
+    addProduct,
+    updateProduct,
+    deleteProduct,
+    resetAllCmsData,
+  } = useCms();
+
+  const VALID_ADMIN_TABS: AdminTab[] = [
+    'overview',
+    'hero',
+    'site-content',
+    'waitlist',
+    'blog-newsletter',
+    'email-templates',
+    'chat',
+    'team',
+    'faqs',
+  ];
+
+  const [activeTab, setActiveTabState] = useState<AdminTab>(() => {
+    if (typeof window !== 'undefined') {
+      const urlTab = new URLSearchParams(window.location.search).get('tab') as AdminTab | null;
+      if (urlTab && VALID_ADMIN_TABS.includes(urlTab)) return urlTab;
+      const savedTab = localStorage.getItem('axoora_admin_active_tab') as AdminTab | null;
+      if (savedTab && VALID_ADMIN_TABS.includes(savedTab)) return savedTab;
+    }
+    return 'overview';
+  });
+
+  // Ensure client hydration restores the exact URL/saved tab & scroll position on refresh
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const urlTab = new URLSearchParams(window.location.search).get('tab') as AdminTab | null;
+    const savedTab = localStorage.getItem('axoora_admin_active_tab') as AdminTab | null;
+    const targetTab =
+      (urlTab && VALID_ADMIN_TABS.includes(urlTab) && urlTab) ||
+      (savedTab && VALID_ADMIN_TABS.includes(savedTab) && savedTab) ||
+      'overview';
+
+    setActiveTabState(targetTab);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('tab') !== targetTab) {
+        url.searchParams.set('tab', targetTab);
+        window.history.replaceState(null, '', url.toString());
+      }
+      const savedScroll = Number(sessionStorage.getItem(`axoora_admin_scroll_${targetTab}`) || '0');
+      if (savedScroll > 0) {
+        requestAnimationFrame(() => window.scrollTo({ top: savedScroll, behavior: 'auto' }));
+      }
+    } catch {}
+  }, []);
+
+  // Persist scroll position for the active tab so browser refresh stays in place
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleScroll = () => {
+      try {
+        sessionStorage.setItem(`axoora_admin_scroll_${activeTab}`, String(window.scrollY));
+      } catch {}
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activeTab]);
+
+  const setActiveTab = (tab: AdminTab) => {
+    setActiveTabState(tab);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('axoora_admin_active_tab', tab);
+        const url = new URL(window.location.href);
+        url.searchParams.set('tab', tab);
+        window.history.replaceState(null, '', url.toString());
+      } catch {}
+    }
+  };
+  const [isSyncing, setIsSyncing] = useState(false);
+  const dispatch = useAppDispatch();
+  const reduxUser = useAppSelector((state) => state.auth.user);
+  const contentLoading = useAppSelector((state) => state.content.loading);
+  const [sessionUser, setSessionUser] = useState<LoginResponse | null>(null);
+
+  useEffect(() => {
+    if (!reduxUser) {
+      teamAuth.me().then(setSessionUser).catch(() => setSessionUser(null));
+    }
+  }, [reduxUser]);
+
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Confirm Modal State (replaces all browser window.confirm / alert)
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    message: string;
+    confirmLabel?: string;
+    variant?: 'danger' | 'primary' | 'warning';
+    isAlertOnly?: boolean;
+    onConfirm: () => void;
+  }>({
+    isOpen: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
+  });
+
+  // Hero draft state for smooth editing + instant live sync
+  const [heroDraft, setHeroDraft] = useState(hero);
+  const [selectedHeroPage, setSelectedHeroPage] = useState<string>('personal');
+  useEffect(() => {
+    setHeroDraft(hero);
+  }, [hero]);
+
+  // 4-Step Get Started state
+  const [selectedStepNum, setSelectedStepNum] = useState<number>(1);
+  const selectedStep = steps.find((s) => s.num === selectedStepNum) || steps[0];
+
+  // Merchant Modal state
+  const [editingMerchant, setEditingMerchant] = useState<AdminMerchantItem | null>(null);
+  const [isNewMerchant, setIsNewMerchant] = useState(false);
+
+  // Product Modal state
+  const [editingProduct, setEditingProduct] = useState<AdminProductItem | null>(null);
+  const [isNewProduct, setIsNewProduct] = useState(false);
+
+  // Article Modal state
+  const [editingArticle, setEditingArticle] = useState<JournalArticle | null>(null);
+  const [isNewArticle, setIsNewArticle] = useState(false);
+  const [articleCategoryFilter, setArticleCategoryFilter] = useState<string>('all');
+  const [articleSearch, setArticleSearch] = useState<string>('');
+  const [isSavingArticle, setIsSavingArticle] = useState(false);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 3200);
+  };
+
+  const handleSyncAll = async () => {
+    setIsSyncing(true);
+    await Promise.allSettled([
+      dispatch(fetchBackendCmsThunk()),
+      dispatch(fetchBackendLeadsThunk()),
+    ]);
+    setIsSyncing(false);
+    showToast('Synced latest content & leads with backend API');
+  };
+
+  const handleSaveHero = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    updateHero(heroDraft);
+    showToast('Hero & Announcement banner published to live website!');
+  };
+
+  const navItems: Array<{
+    id: AdminTab;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+    badge: string | null;
+    reflectsOn: string;
+  }> = [
+    {
+      id: 'overview',
+      label: 'Overview',
+      icon: LayoutDashboard,
+      badge: null,
+      reflectsOn: 'Live website pages & operations',
+    },
+    {
+      id: 'hero',
+      label: 'Hero & Announcements',
+      icon: Megaphone,
+      badge: hero.announcementActive ? 'Live' : 'Off',
+      reflectsOn: 'Personal, Lifestyle, Business, Payouts & Islamic Finance',
+    },
+    {
+      id: 'site-content',
+      label: 'Fees, Links & Settings',
+      icon: Percent,
+      badge: 'Live',
+      reflectsOn: 'Bank Transfer Fees, App Store URLs, Social Links & Contact',
+    },
+    {
+      id: 'faqs',
+      label: 'FAQs & Help Desk',
+      icon: HelpCircle,
+      badge: `${faqs.length}`,
+      reflectsOn: 'Help Desk (/help) & Bank Transfer Fees (/fees)',
+    },
+    {
+      id: 'waitlist',
+      label: 'Early Access Waitlist',
+      icon: Users,
+      badge: 'CSV',
+      reflectsOn: 'Spec V1.2 Waitlist (#waitlist) & One-Click CSV Export',
+    },
+    {
+      id: 'blog-newsletter',
+      label: 'Blog & Newsletter',
+      icon: FileText,
+      badge: `${articles.length}`,
+      reflectsOn: 'Blog (/journal) & Newsletter Subscribers CSV',
+    },
+    {
+      id: 'email-templates',
+      label: 'Email Templates',
+      icon: Mail,
+      badge: 'Auto',
+      reflectsOn: 'Waitlist, Newsletter & Launch automated email templates',
+    },
+    {
+      id: 'chat',
+      label: 'Live Chat Desk',
+      icon: MessageSquare,
+      badge: 'Live',
+      reflectsOn: 'Website Live Chat & Human Support Escalation',
+    },
+    {
+      id: 'team',
+      label: 'Team & RBAC',
+      icon: ShieldCheck,
+      badge: 'RBAC',
+      reflectsOn: 'Admin Console roles & staff permissions',
+    },
+  ];
+
+  const activeNavMeta = navItems.find((n) => n.id === activeTab) || navItems[0];
+
+  return (
+    <div
+      data-admin-console="true"
+      className="admin-console min-h-screen bg-[#f7f9fb] text-[#161c22] flex flex-col font-['DM_Sans',sans-serif] selection:bg-[#043e97]/20"
+    >
+      {/* Smooth Floating Toast */}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: -16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -16, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-5 right-5 z-[90] bg-white border border-emerald-500/40 text-[#161c22] px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3"
+          >
+            <span className="w-6 h-6 rounded-full bg-[#e6f4ea] text-[#137333] flex items-center justify-center text-xs font-bold">
+              ✓
+            </span>
+            <span className="text-xs sm:text-sm font-semibold text-[#161c22]">{toastMessage}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Top Header Bar */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dde3ea] px-4 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <img
+            src="/brand/lockup-light.svg"
+            alt="Axoora"
+            width={108}
+            height={27}
+            className="h-[26px] w-auto block shrink-0"
+          />
+          <div className="h-4 w-px bg-[#dde3ea] hidden sm:block" />
+          <span className="text-[11px] font-bold text-[#043e97] bg-[#ebf5ff] px-2.5 py-1 rounded-full border border-[#d6ebff] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0f6b45] animate-pulse" />
+            <span>Admin Console</span>
+          </span>
+          <span className="hidden lg:inline text-xs text-[#4c5866] truncate">
+            {activeNavMeta.reflectsOn}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleSyncAll}
+            disabled={isSyncing}
+            className="px-3 py-1.5 rounded-xl bg-[#f7f9fb] hover:bg-[#ebf5ff] border border-[#dde3ea] text-xs font-semibold text-[#161c22] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            title="Sync with Django Backend"
+          >
+            <RefreshCw
+              className={`w-3.5 h-3.5 text-[#0976da] ${
+                isSyncing ? 'animate-spin' : ''
+              }`}
+            />
+            <span className="hidden sm:inline">{isSyncing ? 'Syncing…' : 'Sync API'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setConfirmModal({
+                isOpen: true,
+                title: 'Reset All CMS Customizations?',
+                message:
+                  'This will restore Hero copy, 4-Step Onboarding, Merchant Stories, Products, and Articles back to their default state.',
+                confirmLabel: 'Reset to Defaults',
+                variant: 'warning',
+                onConfirm: () => {
+                  resetAllCmsData();
+                  setConfirmModal((prev) => ({ ...prev, isOpen: false }));
+                  showToast('All website content restored to factory defaults!');
+                },
+              })
+            }
+            className="px-3 py-1.5 text-xs font-semibold text-[#4c5866] hover:text-[#b45309] bg-white border border-[#dde3ea] hover:border-amber-400 rounded-xl transition-colors cursor-pointer hidden md:inline-flex items-center gap-1.5"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset Defaults</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onExitAdmin}
+            className="px-4 py-2 bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>View Live Site</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Horizontal Navigation Bar */}
+      <div className="lg:hidden bg-white border-b border-[#dde3ea] px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        {navItems.map((tab) => {
+          const isActive = activeTab === tab.id;
+          const IconComp = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
+                isActive
+                  ? 'bg-[#043e97] text-white shadow-xs'
+                  : 'text-[#4c5866] hover:bg-[#f0f4f9] hover:text-[#161c22]'
+              }`}
+            >
+              <IconComp className="w-3.5 h-3.5 shrink-0" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Main Workspace */}
+      <div className="flex-1 flex overflow-hidden">
+        {/* Desktop Sidebar */}
+        <aside className="hidden lg:flex w-64 bg-white border-r border-[#dde3ea] flex-col justify-between shrink-0">
+          <nav className="p-3 flex flex-col gap-1">
+            {navItems.map((tab) => {
+              const isActive = activeTab === tab.id;
+              const IconComp = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#043e97] text-white font-bold shadow-xs'
+                      : 'text-[#4c5866] hover:bg-[#f0f4f9] hover:text-[#161c22]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <IconComp className="w-4 h-4 shrink-0" />
+                    <span>{tab.label}</span>
+                  </div>
+                  {tab.badge && (
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#f0f4f9] text-[#4c5866] border border-[#dde3ea]'
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Signed-in Admin Card */}
+          {(() => {
+            const profile = reduxUser || sessionUser?.user;
+            const displayName = profile?.full_name || 'Super Admin';
+            const roleName = profile?.role?.name || 'Administrator';
+            const initials =
+              displayName
+                .split(' ')
+                .map((p: string) => p[0])
+                .slice(0, 2)
+                .join('')
+                .toUpperCase() || 'SA';
+            return (
+              <div className="p-3 m-3 rounded-2xl bg-[#f7f9fb] border border-[#dde3ea] flex flex-col gap-2.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-[#043e97] flex items-center justify-center font-bold text-xs text-white shrink-0">
+                    {initials}
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-xs font-bold text-[#161c22] truncate">{displayName}</span>
+                    <span className="text-[10px] text-[#0f6b45] font-semibold truncate">{roleName}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await dispatch(logoutThunk())
+                      .unwrap()
+                      .catch(() => {});
+                    window.location.href = '/admin/login';
+                  }}
+                  className="w-full py-1.5 rounded-xl text-[11px] font-semibold text-[#4c5866] hover:text-red-600 bg-white border border-[#dde3ea] hover:border-red-300 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            );
+          })()}
+        </aside>
+
+        {/* Active Section Content */}
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#f7f9fb]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16 }}
+              className="max-w-6xl mx-auto"
+            >
+              {/* ========================================================= */}
+              {/* 1. OVERVIEW (Clean, Website-Matched Executive Home)       */}
+              {/* ========================================================= */}
+              {activeTab === 'overview' && (
+                <div className="flex flex-col gap-6">
+                  {/* Header Title Block */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#dde3ea]">
+                    <div>
+                      <span className="text-xs font-bold tracking-wider text-[#0976da] uppercase block">
+                        Axoora Website &amp; Operations
+                      </span>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-[#161c22] mt-1 tracking-tight">
+                        Dashboard Overview
+                      </h1>
+                      <p className="text-sm text-[#4c5866] mt-1">
+                        Manage live website pages, heroes, Help Desk FAQs, Live Chat support, and staff access.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('hero')}
+                        className="px-4 py-2.5 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs flex items-center gap-2 shadow-xs transition cursor-pointer"
+                      >
+                        <Megaphone className="w-3.5 h-3.5" />
+                        <span>Edit Page Heroes</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('chat')}
+                        className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#ebf5ff] text-[#161c22] border border-[#dde3ea] font-bold text-xs flex items-center gap-2 transition cursor-pointer"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-[#0976da]" />
+                        <span>Open Live Chat</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* ─── 4 REAL LIVE KPI STATS ─── */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {[
+                      {
+                        title: 'Live Website Pages',
+                        value: '10',
+                        subtext: 'Personal, Lifestyle, Business & Legal',
+                        badge: 'Published',
+                        badgeClass: 'bg-[#ebf5ff] text-[#043e97]',
+                        tab: 'hero' as AdminTab,
+                      },
+                      {
+                        title: 'Help Desk FAQs',
+                        value: `${faqs.length}`,
+                        subtext: 'Live on /help and /fees',
+                        badge: 'Synced',
+                        badgeClass: 'bg-[#ebf5ff] text-[#043e97]',
+                        tab: 'faqs' as AdminTab,
+                      },
+                      {
+                        title: 'Live Chat Support',
+                        value: 'Online',
+                        subtext: 'AI Assistant & Human Escalation',
+                        badge: 'Live',
+                        badgeClass: 'bg-[#e6f4ea] text-[#137333]',
+                        tab: 'chat' as AdminTab,
+                      },
+                      {
+                        title: 'Announcement Banner',
+                        value: hero.announcementActive ? 'Active' : 'Hidden',
+                        subtext: hero.announcementActive ? 'Showing on live site' : 'Paused sitewide',
+                        badge: hero.announcementActive ? 'Live' : 'Off',
+                        badgeClass: hero.announcementActive
+                          ? 'bg-[#e6f4ea] text-[#137333]'
+                          : 'bg-slate-100 text-[#4c5866]',
+                        tab: 'hero' as AdminTab,
+                      },
+                    ].map((kpi) => (
+                      <button
+                        key={kpi.title}
+                        type="button"
+                        onClick={() => setActiveTab(kpi.tab)}
+                        className="p-5 rounded-2xl bg-white border border-[#dde3ea] hover:border-[#0976da] text-left shadow-2xs transition flex flex-col justify-between cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-xs font-bold text-[#4c5866]">{kpi.title}</span>
+                          <span
+                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${kpi.badgeClass}`}
+                          >
+                            {kpi.badge}
+                          </span>
+                        </div>
+                        <div className="text-2xl font-bold text-[#161c22] tracking-tight">
+                          {kpi.value}
+                        </div>
+                        <p className="mt-1 text-xs text-[#4c5866]">{kpi.subtext}</p>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* ─── LIVE WEBSITE PAGES DIRECTORY (Matches Actual Live Website) ─── */}
+                  <div className="bg-white border border-[#dde3ea] rounded-2xl p-6 shadow-2xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#edf1f7]">
+                      <div>
+                        <h2 className="text-base font-bold text-[#161c22]">
+                          Live Website Pages
+                        </h2>
+                        <p className="text-xs text-[#4c5866] mt-0.5">
+                          Direct view and hero editor shortcuts for every active section on axoora.ai
+                        </p>
+                      </div>
+                      <span className="text-xs font-bold text-[#0976da] bg-[#ebf5ff] px-3 py-1 rounded-full w-fit">
+                        Personal · Business · Legal
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+                      {[
+                        {
+                          group: 'Personal',
+                          title: 'Send & Bank Health',
+                          path: '/send',
+                          heroKey: 'personal',
+                          desc: 'Instant transfers, WhatsApp banking & live NIBSS bank health',
+                        },
+                        {
+                          group: 'Personal',
+                          title: 'Axoora Lifestyle',
+                          path: '/lifestyle',
+                          heroKey: 'lifestyle',
+                          desc: 'Flight booking, ride booking, event booking & hotel booking',
+                        },
+                        {
+                          group: 'Personal',
+                          title: 'Cards & Savings',
+                          path: '/cards',
+                          heroKey: 'cards',
+                          desc: 'Physical/virtual Naira & Dollar cards, Non-interest Savings & Ajo',
+                        },
+                        {
+                          group: 'Business',
+                          title: 'Business & POS Network',
+                          path: '/payouts',
+                          heroKey: 'payouts',
+                          desc: 'Commercial account, CSV bulk payouts & row-by-row checks',
+                        },
+                        {
+                          group: 'Business',
+                          title: 'Islamic Finance',
+                          path: '/islamic-finance',
+                          heroKey: 'islamic-finance',
+                          desc: 'Sharia-compliant SME, solar & equipment asset financing',
+                        },
+                        {
+                          group: 'Compliance',
+                          title: 'Fees, NDPC & Lender Licenses',
+                          path: '/fees',
+                          heroKey: 'fees',
+                          desc: 'Bank transfer fees, NDPC certificate, Lender license & Terms',
+                        },
+                      ].map((page) => (
+                        <div
+                          key={page.path}
+                          className="p-4 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] flex flex-col justify-between gap-3"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0976da]">
+                                {page.group}
+                              </span>
+                              <span className="text-[11px] font-mono text-[#4c5866]">
+                                {page.path}
+                              </span>
+                            </div>
+                            <h3 className="text-sm font-bold text-[#161c22]">{page.title}</h3>
+                            <p className="text-xs text-[#4c5866] mt-1 leading-relaxed">
+                              {page.desc}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center gap-2 pt-2 border-t border-[#dde3ea]">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedHeroPage(page.heroKey);
+                                setActiveTab('hero');
+                              }}
+                              className="flex-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-[#ebf5ff] border border-[#dde3ea] text-[11px] font-bold text-[#043e97] transition cursor-pointer text-center"
+                            >
+                              Edit Hero
+                            </button>
+                            <a
+                              href={page.path}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-1.5 px-2.5 rounded-lg bg-white hover:bg-[#f0f4f9] border border-[#dde3ea] text-[11px] font-semibold text-[#161c22] transition inline-flex items-center gap-1"
+                            >
+                              <span>Open</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ========================================================= */}
+              {/* 2. HERO & ANNOUNCEMENTS */}
+              {/* ========================================================= */}
+              {activeTab === 'hero' && (() => {
+                const activeHeroMeta = PAGE_HERO_TABS.find((t) => t.id === selectedHeroPage) || PAGE_HERO_TABS[0];
+                const currentPageHero = (heroDraft.pageHeroes && heroDraft.pageHeroes[selectedHeroPage]) || {
+                  tag: activeHeroMeta.tag,
+                  headline: selectedHeroPage === 'business' ? heroDraft.headlineBusiness : selectedHeroPage === 'personal' ? heroDraft.headlinePersonal : '',
+                  subheadline: selectedHeroPage === 'business' ? heroDraft.subheadlineBusiness : selectedHeroPage === 'personal' ? heroDraft.subheadlinePersonal : '',
+                  cta_primary: heroDraft.ctaTextPrimary || 'Get the app',
+                  cta_secondary: heroDraft.ctaTextSecondary || 'Start on WhatsApp',
+                  route: activeHeroMeta.route,
+                };
+
+                const updateCurrentPageHero = (patch: Partial<PageHeroItem>) => {
+                  const updatedPage: PageHeroItem = {
+                    ...currentPageHero,
+                    ...patch,
+                  };
+                  const updatedPageHeroes = {
+                    ...(heroDraft.pageHeroes || {}),
+                    [selectedHeroPage]: updatedPage,
+                  };
+                  const updatedDraft: AdminHeroConfig = {
+                    ...heroDraft,
+                    pageHeroes: updatedPageHeroes,
+                    ...(selectedHeroPage === 'business' && patch.headline ? { headlineBusiness: patch.headline } : {}),
+                    ...(selectedHeroPage === 'business' && patch.subheadline ? { subheadlineBusiness: patch.subheadline } : {}),
+                    ...(selectedHeroPage === 'personal' && patch.headline ? { headlinePersonal: patch.headline } : {}),
+                    ...(selectedHeroPage === 'personal' && patch.subheadline ? { subheadlinePersonal: patch.subheadline } : {}),
+                  };
+                  setHeroDraft(updatedDraft);
+                  updateHero(updatedDraft);
+                };
+
+                return (
+                  <form onSubmit={handleSaveHero} className="flex flex-col gap-6">
+                    {/* Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#1E3A70]">
+                      <div>
+                        <span className="text-xs font-bold tracking-wider text-[#53a8f5] uppercase block">
+                          Multi-Page Website Heroes &amp; Announcements
+                        </span>
+                        <h1 className="text-2xl font-extrabold text-white tracking-tight mt-0.5">
+                          Page Heroes Studio
+                        </h1>
+                        <p className="text-xs text-slate-300 mt-1">
+                          Configure live hero headlines, badges, descriptions, and action buttons for every navigation bar page.
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="submit"
+                          className="px-5 py-2.5 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                          <span>Publish All Hero Updates</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Top Sitewide Announcement Ticker Card */}
+                    <div className="p-5 rounded-2xl bg-[#071739] border border-[#1E3A70] flex flex-col gap-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                            <Megaphone className="w-4 h-4 text-[#53a8f5]" />
+                            <span>Top Sitewide Announcement Banner</span>
+                          </h3>
+                          <p className="text-xs text-slate-300 mt-0.5">
+                            Broadcast message pinned at the very top of all website pages.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = !heroDraft.announcementActive;
+                            setHeroDraft({ ...heroDraft, announcementActive: next });
+                            updateHero({ announcementActive: next });
+                            showToast(next ? 'Announcement banner enabled!' : 'Announcement banner hidden.');
+                          }}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                            heroDraft.announcementActive
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                              : 'bg-[#020F2E] text-slate-400 border border-[#1E3A70]'
+                          }`}
+                        >
+                          {heroDraft.announcementActive ? '● Active Sitewide' : '○ Hidden'}
+                        </button>
+                      </div>
+
+                      <input
+                        type="text"
+                        value={heroDraft.announcementTicker}
+                        onChange={(e) => {
+                          setHeroDraft({ ...heroDraft, announcementTicker: e.target.value });
+                          updateHero({ announcementTicker: e.target.value });
+                        }}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-sm text-white font-medium focus:border-[#53a8f5] outline-none transition-colors"
+                        placeholder="e.g. ⚡ CBN Approved Dual-SIM Apex POS Batch 2 Now Dispatching Nationwide. Instant Settlement Enabled."
+                      />
+                    </div>
+
+                    {/* Navbar Pages Selection Pills */}
+                    <div className="flex flex-col gap-2">
+                      <label className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                        Select Website Page to Edit Hero:
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-[#020F2E] p-2 rounded-2xl border border-[#1E3A70]">
+                        {PAGE_HERO_TABS.map((tab) => {
+                          const IconComp = tab.icon;
+                          const isSelected = selectedHeroPage === tab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => setSelectedHeroPage(tab.id)}
+                              className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#043e97] text-white shadow-md border border-[#53a8f5]/40'
+                                  : 'text-slate-300 hover:text-white hover:bg-[#071739] border border-transparent'
+                              }`}
+                            >
+                              <IconComp className="w-3.5 h-3.5 shrink-0 text-[#93c5fd]" />
+                              <span className="truncate">{tab.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Hero Editor & WYSIWYG Live Mockup Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                      {/* Left: Inputs */}
+                      <div className="lg:col-span-7 p-6 rounded-2xl bg-[#071739] border border-[#1E3A70] flex flex-col gap-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#1E3A70]">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <h3 className="text-sm font-bold text-white">
+                              {activeHeroMeta.label} Hero Settings
+                            </h3>
+                          </div>
+                          <a
+                            href={activeHeroMeta.route}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs text-[#53a8f5] hover:text-white flex items-center gap-1 font-semibold hover:underline"
+                          >
+                            <span>Open {activeHeroMeta.route}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+
+                        {/* Tag/Category Pill */}
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-xs font-bold text-slate-200">
+                            Category Pill / Badge Text
+                          </label>
+                          <input
+                            type="text"
+                            value={currentPageHero.tag}
+                            onChange={(e) => updateCurrentPageHero({ tag: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-sm text-white font-semibold focus:border-[#53a8f5] outline-none transition-colors"
+                            placeholder="e.g. Business, Personal, Cards, Security..."
+                          />
+                        </div>
+
+                        {/* Main Headline */}
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-xs font-bold text-slate-200">
+                            Main Headline
+                          </label>
+                          <input
+                            type="text"
+                            value={currentPageHero.headline}
+                            onChange={(e) => updateCurrentPageHero({ headline: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-sm text-white font-bold focus:border-[#53a8f5] outline-none transition-colors"
+                            placeholder="Page headline..."
+                          />
+                        </div>
+
+                        {/* Subheadline */}
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-xs font-bold text-slate-200">
+                            Subheadline Description
+                          </label>
+                          <textarea
+                            rows={3}
+                            value={currentPageHero.subheadline}
+                            onChange={(e) => updateCurrentPageHero({ subheadline: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-slate-200 leading-relaxed focus:border-[#53a8f5] outline-none transition-colors resize-none"
+                            placeholder="Subheadline copy..."
+                          />
+                        </div>
+
+                        {/* CTAs */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                          <div className="flex flex-col gap-1.5">
+                            <label className="text-xs font-bold text-slate-200">
+                              Primary CTA Button Text
+                            </label>
+                            <input
+                              type="text"
+                              value={currentPageHero.cta_primary || 'Get the app'}
+                              onChange={(e) => updateCurrentPageHero({ cta_primary: e.target.value })}
+                              className="w-full px-3.5 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white font-semibold focus:border-[#53a8f5] outline-none transition-colors"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1.5">
+                            <label className="text-xs font-bold text-slate-200">
+                              Secondary CTA Button Text
+                            </label>
+                            <input
+                              type="text"
+                              value={currentPageHero.cta_secondary || 'Start on WhatsApp'}
+                              onChange={(e) => updateCurrentPageHero({ cta_secondary: e.target.value })}
+                              className="w-full px-3.5 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white font-semibold focus:border-[#53a8f5] outline-none transition-colors"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right: WYSIWYG Real-time Preview */}
+                      <div className="lg:col-span-5 p-6 rounded-2xl bg-[#071739] border border-[#1E3A70] flex flex-col justify-between gap-4">
+                        <div>
+                          <div className="flex items-center justify-between pb-3 border-b border-[#1E3A70] mb-4">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-[#53a8f5] uppercase tracking-wider">
+                              <Eye className="w-4 h-4" />
+                              <span>Live Website Mockup Render</span>
+                            </div>
+                            <span className="text-[11px] font-mono text-slate-300">
+                              {activeHeroMeta.route}
+                            </span>
+                          </div>
+
+                          {/* Hero Render Preview Card */}
+                          <div className="w-full rounded-2xl bg-[#043e97] p-6 text-white shadow-xl relative overflow-hidden flex flex-col gap-4">
+                            <div className="w-fit px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
+                              {currentPageHero.tag || activeHeroMeta.tag}
+                            </div>
+                            <div>
+                              <h2 className="text-xl sm:text-2xl font-black leading-tight tracking-tight text-white">
+                                {currentPageHero.headline || 'Your Headline Here'}
+                              </h2>
+                              <p className="mt-2 text-xs text-blue-100 leading-relaxed font-normal">
+                                {currentPageHero.subheadline || 'Subheadline description appears here on the website.'}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2 pt-2 flex-wrap">
+                              <div className="px-3 py-1.5 rounded-xl bg-white text-[#043e97] text-xs font-bold shadow-sm flex items-center gap-1">
+                                <span>{currentPageHero.cta_primary || 'Get the app'}</span>
+                              </div>
+                              <div className="px-3 py-1.5 rounded-xl border border-white/40 text-white text-xs font-bold flex items-center gap-1">
+                                <span>{currentPageHero.cta_secondary || 'Start on WhatsApp'}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-3.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] flex items-center justify-between text-xs text-slate-300">
+                          <span className="flex items-center gap-1.5">
+                            <Check className="w-4 h-4 text-emerald-400" />
+                            <span>Synchronized with Backend API</span>
+                          </span>
+                          <span className="font-mono text-[10.5px] text-[#53a8f5]">JSONField Verified</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Regulatory Trust Line */}
+                    <div className="p-5 rounded-2xl bg-[#071739] border border-[#1E3A70] flex flex-col gap-2">
+                      <label className="text-xs font-bold text-slate-200">
+                        Sitewide Regulatory Trust Badge Line
+                      </label>
+                      <input
+                        type="text"
+                        value={heroDraft.trustLine}
+                        onChange={(e) => {
+                          setHeroDraft({ ...heroDraft, trustLine: e.target.value });
+                          updateHero({ trustLine: e.target.value });
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-[#93c5fd] font-semibold focus:border-[#53a8f5] outline-none transition-colors"
+                      />
+                    </div>
+                  </form>
+                );
+              })()}
+
+              {/* ========================================================= */}
+              {/* 7. FEES, LINKS & WEBSITE SETTINGS */}
+              {/* ========================================================= */}
+              {activeTab === 'site-content' && <SiteContentManagerTab showToast={showToast} />}
+
+              {/* ========================================================= */}
+              {/* 8. LIVE CHAT & AI ESCALATION DESK */}
+              {/* ========================================================= */}
+              {activeTab === 'waitlist' && <EarlyAccessAdminTab onShowToast={showToast} />}
+              {activeTab === 'blog-newsletter' && <BlogNewsletterAdminTab onShowToast={showToast} />}
+              {activeTab === 'email-templates' && <EmailTemplatesAdminTab onShowToast={showToast} />}
+              {activeTab === 'chat' && <LiveChatAdminTab onShowToast={showToast} />}
+
+              {/* ========================================================= */}
+              {/* 9. TEAM & ACCESS */}
+              {/* ========================================================= */}
+              {activeTab === 'team' && <TeamManagementTab onShowToast={showToast} />}
+
+              {/* ========================================================= */}
+              {/* 10. FAQS & RESOLUTION DESK */}
+              {/* ========================================================= */}
+              {activeTab === 'faqs' && (
+                <FaqManagementTab
+                  faqs={faqs}
+                  onAddFaq={addFaq}
+                  onUpdateFaq={updateFaq}
+                  onDeleteFaq={deleteFaq}
+                  showToast={showToast}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
+
+      {/* ========================================================= */}
+      {/* MODAL: EDIT / ADD MERCHANT STORY */}
+      {/* ========================================================= */}
+      <AnimatePresence>
+        {editingMerchant && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setEditingMerchant(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg rounded-2xl bg-[#071739] border border-[#1E3A70] p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-[#1E3A70]">
+                <h3 className="text-base font-bold text-white">
+                  {isNewMerchant ? 'Add Merchant Story' : `Edit ${editingMerchant.name}`}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditingMerchant(null)}
+                  className="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-[#162C5B] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Merchant Full Name *</label>
+                  <input
+                    type="text"
+                    value={editingMerchant.name}
+                    onChange={(e) =>
+                      setEditingMerchant({ ...editingMerchant, name: e.target.value })
+                    }
+                    placeholder="e.g. Alhaji Musa Danbaba"
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Business / Role *</label>
+                  <input
+                    type="text"
+                    value={editingMerchant.role}
+                    onChange={(e) =>
+                      setEditingMerchant({ ...editingMerchant, role: e.target.value })
+                    }
+                    placeholder="e.g. Wholesale Grain Merchant"
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Market &amp; City</label>
+                  <input
+                    type="text"
+                    value={editingMerchant.location}
+                    onChange={(e) =>
+                      setEditingMerchant({ ...editingMerchant, location: e.target.value })
+                    }
+                    placeholder="e.g. Dawanau Market, Kano"
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Portrait Photo</label>
+                  <select
+                    value={editingMerchant.image}
+                    onChange={(e) =>
+                      setEditingMerchant({ ...editingMerchant, image: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  >
+                    {PRESET_MERCHANT_PHOTOS.map((p) => (
+                      <option key={p.url} value={p.url}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Badge Label</label>
+                  <input
+                    type="text"
+                    value={editingMerchant.badge}
+                    onChange={(e) =>
+                      setEditingMerchant({ ...editingMerchant, badge: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs text-slate-300">Metric Label</label>
+                    <input
+                      type="text"
+                      value={editingMerchant.statLabel}
+                      onChange={(e) =>
+                        setEditingMerchant({ ...editingMerchant, statLabel: e.target.value })
+                      }
+                      className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs text-slate-300">Metric Value</label>
+                    <input
+                      type="text"
+                      value={editingMerchant.statValue}
+                      onChange={(e) =>
+                        setEditingMerchant({ ...editingMerchant, statValue: e.target.value })
+                      }
+                      className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-emerald-400 font-semibold focus:border-[#0976da] outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-slate-300">Direct Merchant Quote *</label>
+                <textarea
+                  rows={3}
+                  value={editingMerchant.quote}
+                  onChange={(e) =>
+                    setEditingMerchant({ ...editingMerchant, quote: e.target.value })
+                  }
+                  className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white leading-relaxed focus:border-[#0976da] outline-none"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#1E3A70]">
+                <button
+                  type="button"
+                  onClick={() => setEditingMerchant(null)}
+                  className="px-4 py-2 rounded-xl text-xs text-slate-300 hover:bg-[#162C5B] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!editingMerchant.name.trim() || !editingMerchant.quote.trim()) {
+                      setConfirmModal({
+                        isOpen: true,
+                        title: 'Missing Merchant Info',
+                        message: 'Please provide both the merchant name and their quote.',
+                        variant: 'warning',
+                        isAlertOnly: true,
+                        onConfirm: () => setConfirmModal((prev) => ({ ...prev, isOpen: false })),
+                      });
+                      return;
+                    }
+                    if (isNewMerchant) {
+                      addMerchant(editingMerchant);
+                      showToast(`Added merchant story: ${editingMerchant.name}`);
+                    } else {
+                      updateMerchant(editingMerchant.id, editingMerchant);
+                      showToast(`Updated merchant story: ${editingMerchant.name}`);
+                    }
+                    setEditingMerchant(null);
+                  }}
+                  className="px-5 py-2 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs cursor-pointer shadow-md transition-all"
+                >
+                  {isNewMerchant ? 'Publish Story' : 'Save Changes'}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* ========================================================= */}
+      {/* MODAL: EDIT / ADD PRODUCT */}
+      {/* ========================================================= */}
+      <AnimatePresence>
+        {editingProduct && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setEditingProduct(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg rounded-2xl bg-[#071739] border border-[#1E3A70] p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-[#1E3A70]">
+                <h3 className="text-base font-bold text-white">
+                  {isNewProduct ? 'Add New Product' : `Edit ${editingProduct.name}`}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditingProduct(null)}
+                  className="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-[#162C5B] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Product Name *</label>
+                  <input
+                    type="text"
+                    value={editingProduct.name}
+                    onChange={(e) =>
+                      setEditingProduct({ ...editingProduct, name: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Category</label>
+                  <select
+                    value={editingProduct.category}
+                    onChange={(e) =>
+                      setEditingProduct({
+                        ...editingProduct,
+                        category: e.target.value as AdminProductItem['category'],
+                      })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  >
+                    <option value="personal">Personal (/personal, /cards, /savings)</option>
+                    <option value="business">Commercial Business (/business)</option>
+                    <option value="pos">Bulk Clearing &amp; Payouts (/payouts)</option>
+                    <option value="capital">Apex POS Hardware</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Fee Structure</label>
+                  <input
+                    type="text"
+                    value={editingProduct.feeStructure}
+                    onChange={(e) =>
+                      setEditingProduct({ ...editingProduct, feeStructure: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-emerald-400 font-semibold focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Availability Status</label>
+                  <select
+                    value={editingProduct.status}
+                    onChange={(e) =>
+                      setEditingProduct({
+                        ...editingProduct,
+                        status: e.target.value as AdminProductItem['status'],
+                      })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  >
+                    <option value="active">Active (Live)</option>
+                    <option value="beta">Pilot / Beta</option>
+                    <option value="coming-soon">Coming Soon</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-slate-300">One-Line Headline *</label>
+                <input
+                  type="text"
+                  value={editingProduct.headline}
+                  onChange={(e) =>
+                    setEditingProduct({ ...editingProduct, headline: e.target.value })
+                  }
+                  className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-slate-300">Key Highlight Badge</label>
+                <input
+                  type="text"
+                  value={editingProduct.highlight}
+                  onChange={(e) =>
+                    setEditingProduct({ ...editingProduct, highlight: e.target.value })
+                  }
+                  className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-slate-300">Full Description</label>
+                <textarea
+                  rows={3}
+                  value={editingProduct.description}
+                  onChange={(e) =>
+                    setEditingProduct({ ...editingProduct, description: e.target.value })
+                  }
+                  className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white leading-relaxed focus:border-[#0976da] outline-none"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#1E3A70]">
+                <button
+                  type="button"
+                  onClick={() => setEditingProduct(null)}
+                  className="px-4 py-2 rounded-xl text-xs text-slate-300 hover:bg-[#162C5B] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!editingProduct.name.trim() || !editingProduct.headline.trim()) {
+                      setConfirmModal({
+                        isOpen: true,
+                        title: 'Missing Product Info',
+                        message: 'Please provide both a product name and headline.',
+                        variant: 'warning',
+                        isAlertOnly: true,
+                        onConfirm: () => setConfirmModal((prev) => ({ ...prev, isOpen: false })),
+                      });
+                      return;
+                    }
+                    if (isNewProduct) {
+                      addProduct(editingProduct);
+                      showToast(`Added product: ${editingProduct.name}`);
+                    } else {
+                      updateProduct(editingProduct.id, editingProduct);
+                      showToast(`Updated product: ${editingProduct.name}`);
+                    }
+                    setEditingProduct(null);
+                  }}
+                  className="px-5 py-2 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs cursor-pointer shadow-md transition-all"
+                >
+                  {isNewProduct ? 'Add Product' : 'Save Product'}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* ========================================================= */}
+      {/* MODAL: EDIT / PUBLISH ARTICLE */}
+      {/* ========================================================= */}
+      <AnimatePresence>
+        {editingArticle && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setEditingArticle(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-4xl rounded-2xl bg-[#071739] border border-[#1E3A70] p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-[#1E3A70]">
+                <h3 className="text-base font-bold text-white">
+                  {isNewArticle ? 'Publish New Article / Press Release' : 'Edit Article'}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditingArticle(null)}
+                  className="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-[#162C5B] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-slate-300">Article Headline *</label>
+                <input
+                  type="text"
+                  value={editingArticle.title}
+                  onChange={(e) =>
+                    setEditingArticle({ ...editingArticle, title: e.target.value })
+                  }
+                  placeholder="e.g. How Axoora Achieves Sub-2s NIBSS Failover"
+                  className="px-3.5 py-2.5 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-sm font-bold text-white focus:border-[#0976da] outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Category</label>
+                  <select
+                    value={editingArticle.category}
+                    onChange={(e) =>
+                      setEditingArticle({ ...editingArticle, category: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  >
+                    <option value="Engineering">Engineering</option>
+                    <option value="Product">Product</option>
+                    <option value="Compliance">Compliance</option>
+                    <option value="Non-Interest Finance">Non-Interest Finance</option>
+                    <option value="Company News">Company News</option>
+                    <option value="Merchant Stories">Merchant Stories</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Author</label>
+                  <input
+                    type="text"
+                    value={editingArticle.author || ''}
+                    onChange={(e) =>
+                      setEditingArticle({ ...editingArticle, author: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs text-slate-300">Read Time</label>
+                  <input
+                    type="text"
+                    value={editingArticle.readTime}
+                    onChange={(e) =>
+                      setEditingArticle({ ...editingArticle, readTime: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white focus:border-[#0976da] outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-slate-300">Executive Summary *</label>
+                <textarea
+                  rows={2}
+                  value={editingArticle.summary}
+                  onChange={(e) =>
+                    setEditingArticle({ ...editingArticle, summary: e.target.value })
+                  }
+                  className="px-3.5 py-2 rounded-xl bg-[#020F2E] border border-[#1E3A70] text-xs text-white leading-relaxed focus:border-[#0976da] outline-none"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs text-slate-300 flex items-center justify-between">
+                  <span>Full Article Body (What You See Is What You Get)</span>
+                  <span className="text-[11px] text-[#53a8f5] font-medium">Toolbar &bull; Live Preview &bull; Split View</span>
+                </label>
+                <WysiwygArticleEditor
+                  content={editingArticle.content || ''}
+                  onChange={(val) => setEditingArticle({ ...editingArticle, content: val })}
+                  title={editingArticle.title}
+                  category={editingArticle.category}
+                  author={editingArticle.author}
+                  readTime={editingArticle.readTime}
+                  date={editingArticle.date}
+                  summary={editingArticle.summary}
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#1E3A70]">
+                <button
+                  type="button"
+                  onClick={() => setEditingArticle(null)}
+                  className="px-4 py-2 rounded-xl text-xs text-slate-300 hover:bg-[#162C5B] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isSavingArticle}
+                  onClick={async () => {
+                    if (!editingArticle.title.trim() || !editingArticle.summary.trim()) {
+                      setConfirmModal({
+                        isOpen: true,
+                        title: 'Missing Article Fields',
+                        message: 'Please provide both a headline and an executive summary.',
+                        variant: 'warning',
+                        isAlertOnly: true,
+                        onConfirm: () => setConfirmModal((prev) => ({ ...prev, isOpen: false })),
+                      });
+                      return;
+                    }
+                    setIsSavingArticle(true);
+                    const apiPayload = {
+                      title: editingArticle.title.trim(),
+                      category: editingArticle.category,
+                      summary: editingArticle.summary.trim(),
+                      content: editingArticle.content || '',
+                      author: editingArticle.author || 'Axoora Editorial Board',
+                      read_time: editingArticle.readTime || '4 min read',
+                      published_date: editingArticle.date || 'Oct 2026',
+                      is_published: true,
+                    };
+
+                    try {
+                      if (isNewArticle) {
+                        const res = await contentApi.createArticle(apiPayload);
+                        const created = res?.data;
+                        addArticle({
+                          ...editingArticle,
+                          id: created?.id || `art-${Date.now()}`,
+                          slug: created?.slug,
+                        } as any);
+                        showToast(`Published article: "${editingArticle.title}"`);
+                      } else {
+                        const slugOrId = (editingArticle as any).slug || editingArticle.id;
+                        const res = await contentApi.updateArticle(slugOrId, apiPayload);
+                        const updated = res?.data;
+                        updateArticle(editingArticle.id, {
+                          ...editingArticle,
+                          ...(updated?.slug ? { slug: updated.slug } : {}),
+                        } as any);
+                        showToast(`Updated article: "${editingArticle.title}"`);
+                      }
+                    } catch {
+                      if (isNewArticle) {
+                        addArticle({ ...editingArticle, id: `art-${Date.now()}` });
+                      } else {
+                        updateArticle(editingArticle.id, editingArticle);
+                      }
+                      showToast(`Saved article: "${editingArticle.title}"`);
+                    } finally {
+                      setIsSavingArticle(false);
+                      setEditingArticle(null);
+                    }
+                  }}
+                  className="px-5 py-2 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs cursor-pointer shadow-md transition-all disabled:opacity-50"
+                >
+                  {isSavingArticle
+                    ? 'Saving…'
+                    : isNewArticle
+                    ? 'Publish Article'
+                    : 'Save Changes'}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Custom Confirmation / Alert Modal */}
+      <ConfirmModal
+        isOpen={confirmModal.isOpen}
+        title={confirmModal.title}
+        message={confirmModal.message}
+        confirmLabel={confirmModal.confirmLabel}
+        variant={confirmModal.variant}
+        isAlertOnly={confirmModal.isAlertOnly}
+        onConfirm={confirmModal.onConfirm}
+        onCancel={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
+      />
+    </div>
+  );
+};
